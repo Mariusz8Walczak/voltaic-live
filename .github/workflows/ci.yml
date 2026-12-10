@@ -34,6 +34,7 @@ jobs:
       - name: prod stack config is valid (throwaway secrets)
         run: |
           sh scripts/init-env.sh --prod ci.example.com
+          sed -i "s/^ACME_EMAIL=$/ACME_EMAIL=ci@example.com/" .env.prod
           docker compose -f docker-compose.prod.yml --env-file .env.prod config -q
           rm .env.prod
       - name: storefront image builds
