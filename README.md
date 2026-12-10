@@ -69,6 +69,10 @@ STRIPE_SIMULATOR_URL=http://127.0.0.1:12400 SALEOR_API_URL=http://127.0.0.1:8000
 
 The payment step then offers "Simulate successful payment / declined card". Everything after that (`transactionProcess`, `checkoutComplete`, the order in Saleor) is the real flow.
 
+![Checkout demo with the Stripe simulator: catalog, facets, cart, three checkout steps, declined card, paid order](docs/screenshots/checkout-demo.gif)
+
+The GIF above was recorded **with the simulator, not Stripe**. To record it again: `node scripts/demo-gif.mjs && python scripts/frames_to_gif.py` (needs Pillow).
+
 ## Run it locally
 
 Prerequisites: Docker Desktop (or Engine with Compose v2), Node 22, pnpm 9, Python 3.13.
