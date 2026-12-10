@@ -1,0 +1,141 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Pracownia złotnicza",
+    "title": "Biżuteria, która zostaje na zawsze.",
+    "text": "Srebro i złoto z certyfikatem, kamienie z dokumentacją pochodzenia. Grawer bez dopłaty.",
+    "cta": {
+      "label": "Pierścionki",
+      "href": "/kategoria/pierscionki"
+    },
+    "secondaryCta": {
+      "label": "Naszyjniki",
+      "href": "/kategoria/naszyjniki"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Pierścionek z topazem",
+        "hue": 40,
+        "shape": "ring",
+        "width": 1200,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "type": "category-tiles",
+    "title": "Kolekcje",
+    "layout": "grid",
+    "categories": [
+      "pierscionki",
+      "naszyjniki",
+      "kolczyki",
+      "zegarki"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Wybierane najczęściej",
+    "title": "Bestsellery",
+    "source": {
+      "ids": [
+        "l01",
+        "l04",
+        "l02",
+        "l08",
+        "l05"
+      ]
+    },
+    "cardVariant": "classic"
+  },
+  {
+    "type": "story",
+    "eyebrow": "Rzemiosło",
+    "title": "Od wosku do gotowego pierścionka",
+    "text": "Każdy model rzeźbimy w wosku, odlewamy i polerujemy ręcznie. Dlatego na pierścionki czekasz od 7 do 10 dni.",
+    "image": {
+      "placeholder": {
+        "label": "Warsztat złotnika",
+        "hue": 40,
+        "shape": "necklace",
+        "width": 1000,
+        "height": 750
+      }
+    },
+    "cta": {
+      "label": "Pracownia",
+      "href": "/strona/o-nas"
+    },
+    "reverse": true
+  },
+  {
+    "type": "promo-banner",
+    "tone": "surface",
+    "title": "Grawer bez dopłaty",
+    "text": "Do 15 znaków na obrączkach i pierścionkach.",
+    "cta": {
+      "label": "Obrączki",
+      "href": "/kategoria/pierscionki"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Nowe w pracowni",
+    "title": "Nowości",
+    "source": {
+      "sort": "newest"
+    },
+    "limit": 6,
+    "cardVariant": "editorial"
+  },
+  {
+    "type": "testimonials",
+    "title": "Opinie",
+    "items": [
+      {
+        "quote": "Pierścionek przyszedł w pięknym pudełku, rozmiar idealny.",
+        "author": "Klient G.",
+        "place": "Gdańsk"
+      },
+      {
+        "quote": "Grawer na obrączkach wykonany precyzyjnie, szybciej niż obiecali.",
+        "author": "Klientka H.",
+        "place": "Poznań"
+      },
+      {
+        "quote": "Zegarek chodzi bez zarzutu od roku.",
+        "author": "Klient I.",
+        "place": "Katowice"
+      }
+    ]
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "shield",
+        "title": "Certyfikat próby",
+        "text": "Srebro 925 i złoto 585."
+      },
+      {
+        "icon": "truck",
+        "title": "Ubezpieczona wysyłka",
+        "text": "W pudełku prezentowym."
+      },
+      {
+        "icon": "return",
+        "title": "30 dni na zwrot",
+        "text": "Poza wyrobami z grawerem."
+      },
+      {
+        "icon": "leaf",
+        "title": "Odpowiedzialne kamienie",
+        "text": "Z dokumentacją pochodzenia."
+      }
+    ]
+  },
+  {
+    "type": "newsletter"
+  }
+]

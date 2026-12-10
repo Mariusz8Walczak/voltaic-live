@@ -1,0 +1,80 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Meble z litego drewna",
+    "title": "Robione powoli. Na lata.",
+    "text": "Stoły, krzesła i komody z pracowni, w której każdy mebel ma swój numer i swojego stolarza.",
+    "cta": { "label": "Zobacz stoły", "href": "/kategoria/stoly" },
+    "secondaryCta": { "label": "O pracowni", "href": "/strona/o-nas" },
+    "image": { "placeholder": { "label": "Jadalnia z rozkładanym stołem", "hue": 32, "shape": "scene", "width": 1200, "height": 900 } }
+  },
+  {
+    "type": "usp",
+    "items": [
+      { "icon": "truck", "title": "Transport z wniesieniem", "text": "Własny transport w całej Polsce." },
+      { "icon": "leaf", "title": "Drewno z certyfikatem", "text": "Dąb, orzech i jesion z polskich lasów." },
+      { "icon": "return", "title": "14 dni na zwrot", "text": "Dla mebli z magazynu i dodatków." },
+      { "icon": "shield", "title": "5 lat gwarancji", "text": "Na konstrukcję każdego mebla." }
+    ]
+  },
+  {
+    "type": "category-tiles",
+    "eyebrow": "Kategorie",
+    "title": "Urządź dom pokój po pokoju",
+    "layout": "grid",
+    "categories": ["stoly", "krzesla", "sofy", "oswietlenie", "przechowywanie", "dodatki"]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Najczęściej wybierane",
+    "title": "Bestsellery pracowni",
+    "source": { "ids": ["p01", "p03", "p09", "p06", "p12", "p02"] },
+    "cardVariant": "classic",
+    "viewAll": { "label": "Wszystkie stoły", "href": "/kategoria/stoly" }
+  },
+  {
+    "type": "story",
+    "eyebrow": "Pracownia",
+    "title": "Od deski do stołu w 21 dni",
+    "text": "Każdy stół na zamówienie powstaje od zera: wybierasz drewno, wymiar i wykończenie, a my pokazujemy zdjęcia z kolejnych etapów pracy.",
+    "image": { "placeholder": { "label": "Warsztat stolarski", "hue": 26, "shape": "shelf", "width": 1000, "height": 750 } },
+    "cta": { "label": "Jak pracujemy", "href": "/strona/o-nas" }
+  },
+  {
+    "type": "lookbook",
+    "title": "Salon w odcieniach lnu",
+    "image": { "placeholder": { "label": "Salon z sofą i lampą", "hue": 40, "shape": "scene", "width": 1600, "height": 800 } },
+    "hotspots": [
+      { "x": 45, "y": 62, "productId": "p06" },
+      { "x": 82, "y": 30, "productId": "p09" },
+      { "x": 20, "y": 78, "productId": "p15" }
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Świeżo z warsztatu",
+    "title": "Nowości",
+    "source": { "sort": "newest" },
+    "limit": 8,
+    "cardVariant": "editorial"
+  },
+  {
+    "type": "promo-banner",
+    "tone": "accent",
+    "title": "−10% na pierwsze zamówienie",
+    "text": "Wpisz kod WITAJ10 w koszyku. Kod łączy się z darmową dostawą dodatków od 500 zł.",
+    "cta": { "label": "Wybierz coś dla siebie", "href": "/kategoria/dodatki" }
+  },
+  {
+    "type": "testimonials",
+    "title": "Co mówią klienci",
+    "items": [
+      { "quote": "Stół przyjechał dokładnie w terminie, a montaż zajął panom kwadrans.", "author": "Klientka A.", "place": "Poznań" },
+      { "quote": "Drewno pachnie jeszcze tygodniami. Widać, że to ręczna robota.", "author": "Klient B.", "place": "Gdańsk" },
+      { "quote": "Pomogli dobrać wymiar do małej jadalni — trafione w punkt.", "author": "Klientka C.", "place": "Kraków" }
+    ]
+  },
+  { "type": "blog-posts", "title": "Poradnik", "limit": 3 },
+  { "type": "newsletter" }
+]

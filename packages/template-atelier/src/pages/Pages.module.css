@@ -1,0 +1,33 @@
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--color-primary); color: var(--color-on-primary); padding: var(--space-3) var(--space-4); }
+.skip:focus { left: var(--space-4); }
+.main { min-height: 60vh; }
+.pageHead { margin-block: var(--space-4) var(--space-6); }
+.pageHead h1 { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
+.listing { display: grid; gap: var(--space-6); }
+@media (min-width: 900px) { .listing { grid-template-columns: 240px 1fr; } }
+.pdp { display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 900px) { .pdp { grid-template-columns: 1.2fr 1fr; gap: var(--space-8); } }
+.empty { display: grid; justify-items: start; gap: var(--space-4); padding-block: var(--space-8); }
+.cartLayout, .checkout { display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 900px) { .cartLayout, .checkout { grid-template-columns: 1fr 400px; gap: var(--space-7); } }
+.summary { background: var(--color-surface); border-radius: var(--radius-card); padding: var(--space-5); display: grid; gap: var(--space-4); position: sticky; top: calc(var(--header-height) + var(--space-4)); }
+.summary > div:first-child { padding: 0; }
+.coupon { display: flex; gap: var(--space-2); }
+.totals { margin: 0; display: grid; gap: var(--space-2); }
+.totals div { display: flex; justify-content: space-between; font-size: var(--text-sm); }
+.totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+.grand { font-size: var(--text-lg) !important; font-weight: 600; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.checkoutMain { display: grid; gap: var(--space-5); }
+.fs { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-5); margin: 0; display: grid; gap: var(--space-3); }
+.fs legend { font-weight: 600; padding: 0 var(--space-2); }
+.grid2 { display: grid; gap: var(--space-3); }
+@media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.radioCard { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; }
+.radioActive { border-color: var(--color-primary); }
+.radioLabel { flex: 1; display: grid; }
+.radioLabel small { color: var(--color-text-muted); }
+.checkbox { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--text-sm); }
+.checkbox input { margin-top: 4px; }
+.error { color: var(--color-sale); }
+.prose { max-width: 70ch; margin-block: var(--space-6); }
+.prose h1 { font-size: var(--text-3xl); }

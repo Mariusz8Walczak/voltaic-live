@@ -1,0 +1,14 @@
+node_modules/
+build/
+.react-router/
+.env
+.env.*
+!.env.example
+!.env.prod.example
+backups/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+.venv/
+deploy/local/

@@ -1,0 +1,28 @@
+/*
+ * Preset press-juice - cold-pressed juices. Own design: fresh, bright, rounded,
+ * deep green text on near-white, orange accent (AA contrast with white text).
+ */
+:root[data-preset="press-juice"] {
+  --color-bg: #fffdf8;
+  --color-surface: #fff3e3;
+  --color-surface-2: #ffe6c7;
+  --color-text: #15302a;
+  --color-text-muted: #4f6560;
+  --color-border: #f0dfc8;
+  --color-primary: #15302a;
+  --color-on-primary: #fffdf8;
+  --color-accent: #c2410c;
+  --color-on-accent: #ffffff;
+  --color-sale: #b42318;
+
+  --font-body: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-heading: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-weight-heading: 700;
+  --letter-spacing-heading: -0.02em;
+
+  --radius-button: 999px;
+  --radius-card: 22px;
+  --radius-md: 14px;
+  --card-ratio: 4 / 5;
+  --grid-columns: 4;
+}

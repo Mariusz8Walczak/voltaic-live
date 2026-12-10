@@ -1,0 +1,65 @@
+.announcement { background: var(--color-primary); color: var(--color-on-primary); text-align: center; font-size: var(--text-xs); letter-spacing: 0.04em; padding: var(--space-2) var(--gutter); }
+.header { position: sticky; top: 0; z-index: 40; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+.row { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-height); }
+.logo { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: var(--font-weight-heading); text-decoration: none; white-space: nowrap; }
+.nav { flex: 1; }
+.navList { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.navLink {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 var(--space-3);
+  background: none; border: 0; cursor: pointer; text-decoration: none; font-size: var(--text-sm); font-weight: 500;
+}
+.navLink:hover { color: var(--color-accent); }
+.tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.burger { display: none; }
+
+.logo-center .row { display: grid; grid-template-columns: 1fr auto 1fr; }
+.logo-center .logo { justify-self: center; font-size: var(--text-2xl); }
+
+.megaItem { position: static; }
+.megaPanel {
+  position: absolute; left: 0; right: 0; top: 100%; background: var(--color-bg);
+  border-top: 1px solid var(--color-border); box-shadow: var(--shadow-raised); padding: var(--space-6) 0;
+}
+.megaGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+.megaCard { display: grid; gap: var(--space-2); text-decoration: none; font-size: var(--text-sm); }
+.megaCard img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); background: var(--color-surface); }
+.megaCard:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+.searchWide { width: min(360px, 32vw); }
+.search { display: flex; border: 1px solid var(--color-border); border-radius: var(--radius-button); overflow: hidden; background: var(--color-bg); }
+.searchInput { flex: 1; min-width: 0; min-height: 42px; border: 0; padding: 0 var(--space-4); background: transparent; }
+.searchInput:focus-visible { outline: none; }
+.search:focus-within { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.searchButton { width: 44px; border: 0; background: transparent; cursor: pointer; }
+
+.categoryBar { border-top: 1px solid var(--color-border); }
+.categoryBar ul { display: flex; gap: var(--space-5); list-style: none; margin-block: 0; overflow-x: auto; }
+.categoryBar a { display: block; padding: var(--space-3) 0; font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+
+.drawerRoot { position: fixed; inset: 0; z-index: 60; }
+.overlay { position: absolute; inset: 0; background: var(--color-overlay); }
+.drawer {
+  position: absolute; top: 0; bottom: 0; left: 0; width: min(360px, 88vw); background: var(--color-bg);
+  padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); overflow-y: auto;
+}
+.drawerHead { display: flex; align-items: center; justify-content: space-between; }
+.drawerList { list-style: none; margin: 0; padding: 0; }
+.drawerList a { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); text-decoration: none; font-size: var(--text-lg); }
+
+.bottomNav { display: none; }
+
+@media (max-width: 899px) {
+  .burger { display: inline-grid; }
+  .nav, .desktopOnly, .searchWide { display: none; }
+  .row { gap: var(--space-2); min-height: 60px; }
+  .logo-center .row { grid-template-columns: auto 1fr auto; }
+  .bottomNav {
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    background: var(--color-bg); border-top: 1px solid var(--color-border); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottomNav a, .bottomNav button {
+    display: grid; justify-items: center; gap: 2px; min-height: 56px; padding: 6px 0; font-size: 11px;
+    text-decoration: none; background: none; border: 0; cursor: pointer;
+  }
+}
+@media (min-width: 900px) { .category-bar .searchIcon { display: none; } }

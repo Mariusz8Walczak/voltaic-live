@@ -1,0 +1,1717 @@
+{
+  "channel": {
+    "slug": "default-channel",
+    "name": "Voltaic Supply US",
+    "currencyCode": "USD",
+    "defaultCountry": "US"
+  },
+  "warehouse": {
+    "slug": "voltaic-us-east",
+    "name": "Voltaic US East (Columbus, OH)",
+    "address": {
+      "streetAddress1": "1200 Example Logistics Pkwy",
+      "city": "Columbus",
+      "postalCode": "43215",
+      "country": "US",
+      "countryArea": "OH"
+    }
+  },
+  "shippingZone": {
+    "name": "United States",
+    "countries": [
+      "US"
+    ],
+    "methods": [
+      {
+        "name": "Standard (3–5 business days)",
+        "price": 6.99,
+        "minDays": 3,
+        "maxDays": 5,
+        "freeFrom": 50
+      },
+      {
+        "name": "Express (2 business days)",
+        "price": 19.99,
+        "minDays": 2,
+        "maxDays": 2
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "headphones",
+      "name": "Headphones",
+      "description": "Over-ear and in-ear, with ANC, codec and battery life on every card.",
+      "image": "assets/categories/headphones.webp",
+      "imageAlt": "Arcwave Quiet 700 headphones in graphite, Arcwave Studio open-back headphones and the Arcwave Buds Pro case with earbuds"
+    },
+    {
+      "slug": "speakers",
+      "name": "Speakers",
+      "description": "Desk and portable speakers with real-world battery figures.",
+      "image": "assets/categories/speakers.webp",
+      "imageAlt": "Arcwave desk speaker pair in sand behind an Arcwave Go portable speaker in graphite lying in front"
+    },
+    {
+      "slug": "chargers-cables",
+      "name": "Chargers & cables",
+      "description": "USB-C Power Delivery chargers, power banks and certified cables.",
+      "image": "assets/categories/chargers.webp",
+      "imageAlt": "Ohmline 100 W charger in graphite, Ohmline 65 W GaN charger in silver and a coiled Ohmline braided USB-C cable arranged together"
+    },
+    {
+      "slug": "hubs-docks",
+      "name": "Hubs & docks",
+      "description": "One cable to your laptop: displays, Ethernet and power.",
+      "image": "assets/categories/hubs-docks.webp",
+      "imageAlt": "Ohmline Thunderbolt 4 dock in graphite with the space-grey Ohmline 8-in-1 USB-C hub and its braided cable in front of it"
+    },
+    {
+      "slug": "monitors",
+      "name": "Monitors",
+      "description": "Matte, color-accurate displays with USB-C charging.",
+      "image": "assets/categories/monitors.webp",
+      "imageAlt": "Lumora 27-inch 4K monitor on its silver stand seen from the front-left, with a Kestrel webcam standing"
+    },
+    {
+      "slug": "webcams-mics",
+      "name": "Webcams & mics",
+      "description": "Sharp video and clear voice for every call.",
+      "image": "assets/categories/webcams.webp",
+      "imageAlt": "Kestrel 4K webcam in graphite seen from the front-left, showing the glass lens, privacy shutter and folding clip mount"
+    }
+  ],
+  "attributes": [
+    {
+      "slug": "brand",
+      "name": "Brand",
+      "inputType": "DROPDOWN",
+      "values": [
+        {
+          "slug": "arcwave",
+          "name": "Arcwave"
+        },
+        {
+          "slug": "sonvio",
+          "name": "Sonvio"
+        },
+        {
+          "slug": "ohmline",
+          "name": "Ohmline"
+        },
+        {
+          "slug": "lumora",
+          "name": "Lumora"
+        },
+        {
+          "slug": "kestrel",
+          "name": "Kestrel"
+        }
+      ]
+    },
+    {
+      "slug": "anc",
+      "name": "Active noise cancelling",
+      "inputType": "BOOLEAN"
+    },
+    {
+      "slug": "battery-life-h",
+      "name": "Battery life (h)",
+      "inputType": "NUMERIC"
+    },
+    {
+      "slug": "charger-power-w",
+      "name": "Charging power (W)",
+      "inputType": "NUMERIC"
+    },
+    {
+      "slug": "usb-pd",
+      "name": "USB Power Delivery",
+      "inputType": "BOOLEAN"
+    },
+    {
+      "slug": "connectors",
+      "name": "Connectors",
+      "inputType": "MULTISELECT",
+      "values": [
+        {
+          "slug": "usb-c",
+          "name": "USB-C"
+        },
+        {
+          "slug": "usb-a",
+          "name": "USB-A"
+        },
+        {
+          "slug": "thunderbolt-4",
+          "name": "Thunderbolt 4"
+        },
+        {
+          "slug": "hdmi",
+          "name": "HDMI"
+        },
+        {
+          "slug": "displayport",
+          "name": "DisplayPort"
+        },
+        {
+          "slug": "ethernet",
+          "name": "Ethernet"
+        },
+        {
+          "slug": "sd-card",
+          "name": "SD card"
+        },
+        {
+          "slug": "3-5-mm-jack",
+          "name": "3.5 mm jack"
+        },
+        {
+          "slug": "bluetooth-5-3",
+          "name": "Bluetooth 5.3"
+        }
+      ]
+    },
+    {
+      "slug": "color",
+      "name": "Color",
+      "inputType": "SWATCH",
+      "values": [
+        {
+          "slug": "graphite",
+          "name": "Graphite",
+          "value": "#3a3d42"
+        },
+        {
+          "slug": "sand",
+          "name": "Sand",
+          "value": "#d8cbb4"
+        },
+        {
+          "slug": "silver",
+          "name": "Silver",
+          "value": "#d5d8dc"
+        },
+        {
+          "slug": "black",
+          "name": "Black",
+          "value": "#1b1d21"
+        },
+        {
+          "slug": "navy",
+          "name": "Navy",
+          "value": "#1f2d4d"
+        },
+        {
+          "slug": "white",
+          "name": "White",
+          "value": "#f1f2f4"
+        }
+      ]
+    },
+    {
+      "slug": "cable-length",
+      "name": "Length",
+      "inputType": "DROPDOWN",
+      "values": [
+        {
+          "slug": "3ft",
+          "name": "3 ft"
+        },
+        {
+          "slug": "6ft",
+          "name": "6 ft"
+        }
+      ]
+    }
+  ],
+  "productTypes": [
+    {
+      "slug": "audio",
+      "name": "Audio",
+      "productAttributes": [
+        "brand",
+        "anc",
+        "battery-life-h",
+        "connectors"
+      ],
+      "variantAttributes": [
+        "color"
+      ]
+    },
+    {
+      "slug": "audio-wired",
+      "name": "Audio (single variant)",
+      "productAttributes": [
+        "brand",
+        "anc",
+        "battery-life-h",
+        "connectors"
+      ],
+      "variantAttributes": []
+    },
+    {
+      "slug": "power",
+      "name": "Power",
+      "productAttributes": [
+        "brand",
+        "charger-power-w",
+        "usb-pd",
+        "connectors"
+      ],
+      "variantAttributes": [
+        "color"
+      ]
+    },
+    {
+      "slug": "power-single",
+      "name": "Power (single variant)",
+      "productAttributes": [
+        "brand",
+        "charger-power-w",
+        "usb-pd",
+        "connectors"
+      ],
+      "variantAttributes": []
+    },
+    {
+      "slug": "cable",
+      "name": "Cable",
+      "productAttributes": [
+        "brand",
+        "charger-power-w",
+        "usb-pd",
+        "connectors"
+      ],
+      "variantAttributes": [
+        "cable-length"
+      ]
+    },
+    {
+      "slug": "desk",
+      "name": "Desk & display",
+      "productAttributes": [
+        "brand",
+        "charger-power-w",
+        "usb-pd",
+        "connectors"
+      ],
+      "variantAttributes": []
+    }
+  ],
+  "products": [
+    {
+      "ref": "voltaic:arcwave-quiet-700-anc-headphones",
+      "slug": "arcwave-quiet-700-anc-headphones",
+      "name": "Arcwave Quiet 700 ANC Headphones",
+      "category": "headphones",
+      "productType": "audio",
+      "shape": "headphones",
+      "summary": "Over-ear, adaptive ANC, 40-hour battery, multipoint Bluetooth 5.3.",
+      "description": "Adaptive noise cancelling that retunes itself 50 times a second, LDAC for high-resolution streaming and multipoint Bluetooth 5.3 so your laptop and phone stay connected at once. Memory-foam cushions, 254 g, folds flat into the hard case.",
+      "specs": [
+        [
+          "Type",
+          "Over-ear, closed back"
+        ],
+        [
+          "Noise cancelling",
+          "Adaptive ANC, 6 microphones"
+        ],
+        [
+          "Codecs",
+          "SBC, AAC, LDAC"
+        ],
+        [
+          "Fast charge",
+          "10 min = 5 h"
+        ],
+        [
+          "Charger in box",
+          "No (USB-C cable included)"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "attrs": {
+        "brand": "arcwave",
+        "anc": true,
+        "battery-life-h": 40,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3",
+          "3-5-mm-jack"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-AQ7A-GRA",
+          "attrs": {
+            "color": "graphite"
+          },
+          "price": 299,
+          "stock": 40
+        },
+        {
+          "sku": "VS-AQ7A-SAN",
+          "attrs": {
+            "color": "sand"
+          },
+          "price": 299,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e01-arcwave-quiet-700/main.webp",
+          "alt": "Arcwave Quiet 700 over-ear noise-cancelling headphones in graphite, standing upright, three-quarter view showing the padded headband and oval ear cups with protein-leather cushions, on a light grey studio background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e01-arcwave-quiet-700/alt.webp",
+          "alt": "Arcwave Quiet 700 headphones in graphite seen from the front-left, showing the inner leather ear cushion, fabric driver cover and metal slider arms.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e01-arcwave-quiet-700/variant-sand.webp",
+          "alt": "Arcwave Quiet 700 over-ear noise-cancelling headphones in sand, standing upright, three-quarter view showing the padded headband and oval ear cups with protein-leather cushions, on a light grey studio background.",
+          "source": "assets"
+        }
+      ],
+      "sale": 50,
+      "badges": [
+        "bestseller"
+      ],
+      "mockId": "e01"
+    },
+    {
+      "ref": "voltaic:arcwave-buds-pro",
+      "slug": "arcwave-buds-pro",
+      "name": "Arcwave Buds Pro",
+      "category": "headphones",
+      "productType": "audio",
+      "shape": "earbuds",
+      "summary": "True wireless earbuds with hybrid ANC and a wireless charging case.",
+      "description": "True wireless earbuds with hybrid ANC and a wireless charging case.",
+      "specs": [
+        [
+          "Type",
+          "In-ear, true wireless"
+        ],
+        [
+          "Noise cancelling",
+          "Hybrid ANC"
+        ],
+        [
+          "Battery with case",
+          "28 h total"
+        ],
+        [
+          "Codecs",
+          "SBC, AAC"
+        ],
+        [
+          "Water resistance",
+          "IPX4"
+        ],
+        [
+          "Charger in box",
+          "No"
+        ]
+      ],
+      "attrs": {
+        "brand": "arcwave",
+        "anc": true,
+        "battery-life-h": 7,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-ABP-GRA",
+          "attrs": {
+            "color": "graphite"
+          },
+          "price": 179,
+          "stock": 40
+        },
+        {
+          "sku": "VS-ABP-SIL",
+          "attrs": {
+            "color": "silver"
+          },
+          "price": 179,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e02-arcwave-buds-pro/main.webp",
+          "alt": "Arcwave Buds Pro true wireless earbuds in graphite lying in front of their closed pebble-shaped charging case with a small status light, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e02-arcwave-buds-pro/alt.webp",
+          "alt": "Higher top-down view of the graphite Arcwave Buds Pro charging case and two earbuds showing the silicone ear tips and touch panels.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e02-arcwave-buds-pro/variant-silver.webp",
+          "alt": "Arcwave Buds Pro true wireless earbuds in silver lying in front of their closed pebble-shaped charging case with a small status light, three-quarter view on a light grey background.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [
+        "new"
+      ],
+      "mockId": "e02"
+    },
+    {
+      "ref": "voltaic:arcwave-studio-wired-headphones",
+      "slug": "arcwave-studio-wired-headphones",
+      "name": "Arcwave Studio Wired Headphones",
+      "category": "headphones",
+      "productType": "audio-wired",
+      "shape": "headphones",
+      "summary": "Open-back reference headphones for mixing and long listening sessions.",
+      "description": "Open-back reference headphones for mixing and long listening sessions.",
+      "specs": [
+        [
+          "Type",
+          "Over-ear, open back"
+        ],
+        [
+          "Impedance",
+          "32 Ω"
+        ],
+        [
+          "Cable",
+          "Detachable, 3.5 mm with 6.35 mm adapter"
+        ],
+        [
+          "Weight",
+          "290 g"
+        ]
+      ],
+      "attrs": {
+        "brand": "arcwave",
+        "anc": false,
+        "connectors": [
+          "3-5-mm-jack"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-ASWH",
+          "attrs": {},
+          "price": 129,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e03-arcwave-studio-wired/main.webp",
+          "alt": "Arcwave Studio open-back wired headphones with perforated metal grilles, velour ear pads, twin steel headband rails and a cable ending in a 3.5 mm plug, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e03-arcwave-studio-wired/alt.webp",
+          "alt": "Arcwave Studio wired headphones seen from the front-left, showing the velour pad, fork yoke and the coiled-out cable with its 3.5 mm plug.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [],
+      "mockId": "e03"
+    },
+    {
+      "ref": "voltaic:sonvio-commute-anc-headphones",
+      "slug": "sonvio-commute-anc-headphones",
+      "name": "Sonvio Commute ANC Headphones",
+      "category": "headphones",
+      "productType": "audio",
+      "shape": "headphones",
+      "summary": "Lightweight ANC headphones with 30 hours of battery for the daily commute.",
+      "description": "Lightweight ANC headphones with 30 hours of battery for the daily commute.",
+      "specs": [
+        [
+          "Type",
+          "Over-ear, closed back"
+        ],
+        [
+          "Noise cancelling",
+          "Feedforward + feedback ANC"
+        ],
+        [
+          "Codecs",
+          "SBC, AAC"
+        ],
+        [
+          "Weight",
+          "228 g"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "attrs": {
+        "brand": "sonvio",
+        "anc": true,
+        "battery-life-h": 30,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-SCAH-BLA",
+          "attrs": {
+            "color": "black"
+          },
+          "price": 159,
+          "stock": 40
+        },
+        {
+          "sku": "VS-SCAH-NAV",
+          "attrs": {
+            "color": "navy"
+          },
+          "price": 159,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "sonvio-commute-anc-headphones-1.jpg",
+          "color": "black",
+          "scene": "studio",
+          "alt": "Sonvio Commute ANC Headphones in Black, front view on a light background"
+        },
+        {
+          "file": "sonvio-commute-anc-headphones-2.jpg",
+          "color": "navy",
+          "scene": "desk",
+          "alt": "Sonvio Commute ANC Headphones in Navy on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    },
+    {
+      "ref": "voltaic:sonvio-sport-buds",
+      "slug": "sonvio-sport-buds",
+      "name": "Sonvio Sport Buds",
+      "category": "headphones",
+      "productType": "audio",
+      "shape": "earbuds",
+      "summary": "Secure-fit earbuds, sweat resistant, 9 hours per charge.",
+      "description": "Secure-fit earbuds, sweat resistant, 9 hours per charge.",
+      "specs": [
+        [
+          "Type",
+          "In-ear, true wireless, ear hooks"
+        ],
+        [
+          "Water resistance",
+          "IP55"
+        ],
+        [
+          "Battery with case",
+          "27 h total"
+        ],
+        [
+          "Codecs",
+          "SBC, AAC"
+        ]
+      ],
+      "attrs": {
+        "brand": "sonvio",
+        "anc": false,
+        "battery-life-h": 9,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-SSB-BLA",
+          "attrs": {
+            "color": "black"
+          },
+          "price": 89,
+          "stock": 40
+        },
+        {
+          "sku": "VS-SSB-WHI",
+          "attrs": {
+            "color": "white"
+          },
+          "price": 89,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "sonvio-sport-buds-1.jpg",
+          "color": "black",
+          "scene": "studio",
+          "alt": "Sonvio Sport Buds in Black, front view on a light background"
+        },
+        {
+          "file": "sonvio-sport-buds-2.jpg",
+          "color": "white",
+          "scene": "desk",
+          "alt": "Sonvio Sport Buds in White on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    },
+    {
+      "ref": "voltaic:arcwave-desk-speaker-pair",
+      "slug": "arcwave-desk-speaker-pair",
+      "name": "Arcwave Desk Speaker Pair",
+      "category": "speakers",
+      "productType": "audio",
+      "shape": "speaker-pair",
+      "summary": "Powered bookshelf speakers with USB-C audio input for your desk.",
+      "description": "Powered bookshelf speakers with USB-C audio input for your desk.",
+      "specs": [
+        [
+          "Output",
+          "2 × 30 W"
+        ],
+        [
+          "Inputs",
+          "USB-C audio, Bluetooth 5.3, 3.5 mm"
+        ],
+        [
+          "Size",
+          "6.5 × 4.3 × 5.1 in each"
+        ]
+      ],
+      "attrs": {
+        "brand": "arcwave",
+        "anc": false,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3",
+          "3-5-mm-jack"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-ADSP-GRA",
+          "attrs": {
+            "color": "graphite"
+          },
+          "price": 199,
+          "stock": 40
+        },
+        {
+          "sku": "VS-ADSP-SAN",
+          "attrs": {
+            "color": "sand"
+          },
+          "price": 199,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e04-arcwave-desk-speakers/main.webp",
+          "alt": "Pair of Arcwave powered bookshelf speakers in graphite with a woofer and silk-dome tweeter each, slightly angled inwards, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e04-arcwave-desk-speakers/alt.webp",
+          "alt": "Front view of the graphite Arcwave desk speaker pair showing the metal driver trims, status light and volume knob on the right speaker.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e04-arcwave-desk-speakers/variant-sand.webp",
+          "alt": "Pair of Arcwave powered bookshelf speakers in sand with a woofer and silk-dome tweeter each, slightly angled inwards, three-quarter view on a light grey background.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [
+        "bestseller"
+      ],
+      "mockId": "e04"
+    },
+    {
+      "ref": "voltaic:arcwave-go-portable-speaker",
+      "slug": "arcwave-go-portable-speaker",
+      "name": "Arcwave Go Portable Speaker",
+      "category": "speakers",
+      "productType": "audio",
+      "shape": "speaker-portable",
+      "summary": "Waterproof speaker with a 16-hour battery and USB-C charging.",
+      "description": "Waterproof speaker with a 16-hour battery and USB-C charging.",
+      "specs": [
+        [
+          "Output",
+          "12 W"
+        ],
+        [
+          "Water resistance",
+          "IP67"
+        ],
+        [
+          "Pairing",
+          "Stereo pair with a second unit"
+        ]
+      ],
+      "attrs": {
+        "brand": "arcwave",
+        "anc": false,
+        "battery-life-h": 16,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-AGPS-GRA",
+          "attrs": {
+            "color": "graphite"
+          },
+          "price": 89,
+          "stock": 40
+        },
+        {
+          "sku": "VS-AGPS-SAN",
+          "attrs": {
+            "color": "sand"
+          },
+          "price": 89,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e05-arcwave-go-portable-speaker/main.webp",
+          "alt": "Arcwave Go waterproof portable speaker in graphite: a fabric-wrapped cylinder with rubber end caps and a carry strap lying on the floor, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e05-arcwave-go-portable-speaker/alt.webp",
+          "alt": "Arcwave Go portable speaker in graphite from a higher angle, showing the rubber button strip with volume and power controls on top.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e05-arcwave-go-portable-speaker/variant-sand.webp",
+          "alt": "Arcwave Go waterproof portable speaker in sand: a fabric-wrapped cylinder with rubber end caps and a carry strap lying on the floor, three-quarter view on a light grey background.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [],
+      "mockId": "e05"
+    },
+    {
+      "ref": "voltaic:sonvio-boom-mini-speaker",
+      "slug": "sonvio-boom-mini-speaker",
+      "name": "Sonvio Boom Mini Speaker",
+      "category": "speakers",
+      "productType": "audio",
+      "shape": "speaker-portable",
+      "summary": "Pocket speaker, 12 hours of playback, clips onto a bag.",
+      "description": "Pocket speaker, 12 hours of playback, clips onto a bag.",
+      "specs": [
+        [
+          "Output",
+          "5 W"
+        ],
+        [
+          "Water resistance",
+          "IP67"
+        ],
+        [
+          "Weight",
+          "240 g"
+        ]
+      ],
+      "attrs": {
+        "brand": "sonvio",
+        "anc": false,
+        "battery-life-h": 12,
+        "connectors": [
+          "usb-c",
+          "bluetooth-5-3"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-SBMS-NAV",
+          "attrs": {
+            "color": "navy"
+          },
+          "price": 59,
+          "stock": 40
+        },
+        {
+          "sku": "VS-SBMS-BLA",
+          "attrs": {
+            "color": "black"
+          },
+          "price": 59,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "sonvio-boom-mini-speaker-1.jpg",
+          "color": "navy",
+          "scene": "studio",
+          "alt": "Sonvio Boom Mini Speaker in Navy, front view on a light background"
+        },
+        {
+          "file": "sonvio-boom-mini-speaker-2.jpg",
+          "color": "black",
+          "scene": "desk",
+          "alt": "Sonvio Boom Mini Speaker in Black on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": [
+        "new"
+      ]
+    },
+    {
+      "ref": "voltaic:ohmline-30w-usb-c-charger",
+      "slug": "ohmline-30w-usb-c-charger",
+      "name": "Ohmline 30W USB-C Charger",
+      "category": "chargers-cables",
+      "productType": "power-single",
+      "shape": "charger",
+      "summary": "Compact single-port charger that fast-charges phones and tablets.",
+      "description": "Compact single-port charger that fast-charges phones and tablets.",
+      "specs": [
+        [
+          "Max output",
+          "30 W"
+        ],
+        [
+          "Ports",
+          "1 × USB-C"
+        ],
+        [
+          "Standard",
+          "USB PD 3.0, PPS"
+        ],
+        [
+          "Plug",
+          "US, foldable"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 30,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-O3UC",
+          "attrs": {},
+          "price": 25,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "ohmline-30w-usb-c-charger-1.jpg",
+          "color": "graphite",
+          "scene": "studio",
+          "alt": "Ohmline 30W USB-C Charger, front view on a light background"
+        },
+        {
+          "file": "ohmline-30w-usb-c-charger-2.jpg",
+          "color": "graphite",
+          "scene": "desk",
+          "alt": "Ohmline 30W USB-C Charger on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    },
+    {
+      "ref": "voltaic:ohmline-65w-usb-c-gan-charger",
+      "slug": "ohmline-65w-usb-c-gan-charger",
+      "name": "Ohmline 65W USB-C GaN Charger",
+      "category": "chargers-cables",
+      "productType": "power",
+      "shape": "charger",
+      "summary": "Two USB-C ports, USB Power Delivery 3.0 and PPS. Charges a laptop and a phone at once.",
+      "description": "Two USB-C ports, USB Power Delivery 3.0 and PPS. Charges a laptop and a phone at once.",
+      "specs": [
+        [
+          "Max output",
+          "65 W (single port)"
+        ],
+        [
+          "Ports",
+          "2 × USB-C"
+        ],
+        [
+          "Standard",
+          "USB PD 3.0, PPS"
+        ],
+        [
+          "Plug",
+          "US, foldable"
+        ],
+        [
+          "Certification",
+          "UL listed"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 65,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-O6UG-GRA",
+          "attrs": {
+            "color": "graphite"
+          },
+          "price": 49,
+          "stock": 40
+        },
+        {
+          "sku": "VS-O6UG-WHI",
+          "attrs": {
+            "color": "white"
+          },
+          "price": 49,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e06-ohmline-65w-gan-charger/main.webp",
+          "alt": "Compact Ohmline 65 W GaN USB-C wall charger in graphite with two USB-C ports labelled C1 and C2 on the front and the Ohmline wordmark and 65W marking on top, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e06-ohmline-65w-gan-charger/alt.webp",
+          "alt": "Close front view of the graphite Ohmline 65 W charger showing the two USB-C ports and the printed wordmark on top.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e06-ohmline-65w-gan-charger/variant-silver.webp",
+          "alt": "Compact Ohmline 65 W GaN USB-C wall charger in silver with two USB-C ports labelled C1 and C2 on the front and the Ohmline wordmark and 65W marking on top, three-quarter view on a light grey background.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [
+        "bestseller"
+      ],
+      "mockId": "e06"
+    },
+    {
+      "ref": "voltaic:ohmline-100w-usb-c-charger",
+      "slug": "ohmline-100w-usb-c-charger",
+      "name": "Ohmline 100W USB-C Charger",
+      "category": "chargers-cables",
+      "productType": "power-single",
+      "shape": "charger-multi",
+      "summary": "Enough power for a 16-inch laptop, plus three more ports for everything else.",
+      "description": "Enough power for a 16-inch laptop, plus three more ports for everything else.",
+      "specs": [
+        [
+          "Max output",
+          "100 W"
+        ],
+        [
+          "Ports",
+          "3 × USB-C, 1 × USB-A"
+        ],
+        [
+          "Standard",
+          "USB PD 3.0"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 100,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c",
+          "usb-a"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-O1UC",
+          "attrs": {},
+          "price": 69,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e07-ohmline-100w-charger/main.webp",
+          "alt": "Ohmline 100 W wall charger in graphite with two USB-C ports and one USB-A port stacked on the front, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e07-ohmline-100w-charger/alt.webp",
+          "alt": "Front view of the Ohmline 100 W charger showing the C1, C2 and A port labels and the 100W marking.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [
+        "new"
+      ],
+      "mockId": "e07"
+    },
+    {
+      "ref": "voltaic:ohmline-usb-c-to-usb-c-cable-240w",
+      "slug": "ohmline-usb-c-to-usb-c-cable-240w",
+      "name": "Ohmline USB-C to USB-C Cable 240W",
+      "category": "chargers-cables",
+      "productType": "cable",
+      "shape": "cable",
+      "summary": "Braided USB-C cable rated for 240 W charging and USB 2.0 data.",
+      "description": "Braided USB-C cable rated for 240 W charging and USB 2.0 data.",
+      "specs": [
+        [
+          "Power",
+          "Up to 240 W (USB PD 3.1 EPR)"
+        ],
+        [
+          "Data",
+          "USB 2.0, 480 Mb/s"
+        ],
+        [
+          "Jacket",
+          "Braided nylon"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 240,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-OUTU-3FT",
+          "attrs": {
+            "cable-length": "3ft"
+          },
+          "price": 19,
+          "stock": 40
+        },
+        {
+          "sku": "VS-OUTU-6FT",
+          "attrs": {
+            "cable-length": "6ft"
+          },
+          "price": 24,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e08-ohmline-usb-c-cable-240w/main.webp",
+          "alt": "Ohmline braided USB-C to USB-C 240 W cable in graphite, loosely coiled on the floor with both aluminium connectors pointing forward, on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e08-ohmline-usb-c-cable-240w/alt.webp",
+          "alt": "Higher view of the coiled Ohmline braided USB-C cable showing the woven sleeve and the two USB-C plugs.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [],
+      "mockId": "e08"
+    },
+    {
+      "ref": "voltaic:ohmline-20-000-mah-power-bank-65w",
+      "slug": "ohmline-20-000-mah-power-bank-65w",
+      "name": "Ohmline 20,000 mAh Power Bank 65W",
+      "category": "chargers-cables",
+      "productType": "power-single",
+      "shape": "powerbank",
+      "summary": "Laptop-capable power bank with a live charge display.",
+      "description": "Laptop-capable power bank with a live charge display.",
+      "specs": [
+        [
+          "Capacity",
+          "20,000 mAh / 74 Wh (carry-on safe)"
+        ],
+        [
+          "Max output",
+          "65 W"
+        ],
+        [
+          "Ports",
+          "2 × USB-C, 1 × USB-A"
+        ],
+        [
+          "Recharge",
+          "About 2 h at 65 W"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 65,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c",
+          "usb-a"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-O2MP",
+          "attrs": {},
+          "price": 79,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "ohmline-20-000-mah-power-bank-65w-1.jpg",
+          "color": "graphite",
+          "scene": "studio",
+          "alt": "Ohmline 20,000 mAh Power Bank 65W, front view on a light background"
+        },
+        {
+          "file": "ohmline-20-000-mah-power-bank-65w-2.jpg",
+          "color": "graphite",
+          "scene": "desk",
+          "alt": "Ohmline 20,000 mAh Power Bank 65W on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    },
+    {
+      "ref": "voltaic:ohmline-8-in-1-usb-c-hub",
+      "slug": "ohmline-8-in-1-usb-c-hub",
+      "name": "Ohmline 8-in-1 USB-C Hub",
+      "category": "hubs-docks",
+      "productType": "desk",
+      "shape": "hub",
+      "summary": "4K HDMI, Gigabit Ethernet, SD card and 100 W pass-through charging.",
+      "description": "4K HDMI, Gigabit Ethernet, SD card and 100 W pass-through charging.",
+      "specs": [
+        [
+          "Video",
+          "HDMI 4K60"
+        ],
+        [
+          "Data",
+          "2 × USB-A 10 Gb/s, USB-C data"
+        ],
+        [
+          "Network",
+          "Gigabit Ethernet"
+        ],
+        [
+          "Pass-through",
+          "Up to 100 W"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 100,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c",
+          "usb-a",
+          "hdmi",
+          "ethernet",
+          "sd-card"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-O8UH",
+          "attrs": {},
+          "price": 79,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e09-ohmline-8-in-1-usb-c-hub/main.webp",
+          "alt": "Ohmline 8-in-1 USB-C hub: a slim space-grey aluminium slab with HDMI, two USB-A and two USB-C ports on the front and an attached braided cable with a USB-C plug, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e09-ohmline-8-in-1-usb-c-hub/alt.webp",
+          "alt": "Rear three-quarter view of the Ohmline USB-C hub showing the SD and microSD card slots and a further USB-A port.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [],
+      "mockId": "e09"
+    },
+    {
+      "ref": "voltaic:ohmline-thunderbolt-4-dock",
+      "slug": "ohmline-thunderbolt-4-dock",
+      "name": "Ohmline Thunderbolt 4 Dock",
+      "category": "hubs-docks",
+      "productType": "desk",
+      "shape": "dock",
+      "summary": "Two 4K displays, 96 W laptop charging and 11 ports from one cable.",
+      "description": "Two 4K displays, 96 W laptop charging and 11 ports from one cable.",
+      "specs": [
+        [
+          "Displays",
+          "2 × 4K60 or 1 × 8K30"
+        ],
+        [
+          "Laptop charging",
+          "96 W"
+        ],
+        [
+          "Ports",
+          "11"
+        ]
+      ],
+      "attrs": {
+        "brand": "ohmline",
+        "charger-power-w": 96,
+        "usb-pd": true,
+        "connectors": [
+          "thunderbolt-4",
+          "usb-c",
+          "usb-a",
+          "hdmi",
+          "displayport",
+          "ethernet",
+          "3-5-mm-jack"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-OT4D",
+          "attrs": {},
+          "price": 229,
+          "stock": 0
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e10-ohmline-thunderbolt-4-dock/main.webp",
+          "alt": "Ohmline Thunderbolt 4 dock in graphite aluminium with a power button with light ring, headphone jack, SD slot, USB-A and USB-C ports on the front and ventilation grooves on top, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e10-ohmline-thunderbolt-4-dock/alt.webp",
+          "alt": "Front-left view of the Ohmline Thunderbolt 4 dock showing the illuminated power button and the row of front ports.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [],
+      "mockId": "e10"
+    },
+    {
+      "ref": "voltaic:lumora-27-4k-usb-c-monitor",
+      "slug": "lumora-27-4k-usb-c-monitor",
+      "name": "Lumora 27\" 4K USB-C Monitor",
+      "category": "monitors",
+      "productType": "desk",
+      "shape": "monitor",
+      "summary": "Matte 27-inch 4K IPS panel with 90 W USB-C. One cable for display, data and power.",
+      "description": "Matte 27-inch 4K IPS panel with 90 W USB-C. One cable for display, data and power.",
+      "specs": [
+        [
+          "Panel",
+          "27\" IPS, 3840 × 2160, matte"
+        ],
+        [
+          "Color",
+          "99% sRGB, factory calibrated"
+        ],
+        [
+          "USB-C",
+          "DisplayPort Alt Mode, 90 W charging"
+        ],
+        [
+          "Stand",
+          "Height, tilt, swivel, pivot"
+        ]
+      ],
+      "attrs": {
+        "brand": "lumora",
+        "charger-power-w": 90,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c",
+          "hdmi",
+          "displayport"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-L24U",
+          "attrs": {},
+          "price": 499,
+          "stock": 12
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e11-lumora-27-4k-usb-c-monitor/main.webp",
+          "alt": "Lumora 27-inch 4K USB-C monitor with thin black bezels showing an abstract blue-to-orange wallpaper, on a silver aluminium stand, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e11-lumora-27-4k-usb-c-monitor/alt.webp",
+          "alt": "Rear three-quarter view of the Lumora 27-inch monitor showing the silver aluminium back housing, hinge and stand neck.",
+          "source": "assets"
+        }
+      ],
+      "sale": 50,
+      "badges": [],
+      "mockId": "e11"
+    },
+    {
+      "ref": "voltaic:lumora-24-qhd-usb-c-monitor",
+      "slug": "lumora-24-qhd-usb-c-monitor",
+      "name": "Lumora 24\" QHD USB-C Monitor",
+      "category": "monitors",
+      "productType": "desk",
+      "shape": "monitor",
+      "summary": "Sharp 24-inch QHD screen with 65 W USB-C, sized for a compact desk.",
+      "description": "Sharp 24-inch QHD screen with 65 W USB-C, sized for a compact desk.",
+      "specs": [
+        [
+          "Panel",
+          "24\" IPS, 2560 × 1440, matte"
+        ],
+        [
+          "Refresh rate",
+          "75 Hz"
+        ],
+        [
+          "USB-C",
+          "DisplayPort Alt Mode, 65 W charging"
+        ]
+      ],
+      "attrs": {
+        "brand": "lumora",
+        "charger-power-w": 65,
+        "usb-pd": true,
+        "connectors": [
+          "usb-c",
+          "hdmi"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-L2QU",
+          "attrs": {},
+          "price": 279,
+          "stock": 18
+        }
+      ],
+      "images": [
+        {
+          "file": "lumora-24-qhd-usb-c-monitor-1.jpg",
+          "color": "graphite",
+          "scene": "studio",
+          "alt": "Lumora 24\" QHD USB-C Monitor, front view on a light background"
+        },
+        {
+          "file": "lumora-24-qhd-usb-c-monitor-2.jpg",
+          "color": "graphite",
+          "scene": "desk",
+          "alt": "Lumora 24\" QHD USB-C Monitor on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    },
+    {
+      "ref": "voltaic:kestrel-4k-webcam",
+      "slug": "kestrel-4k-webcam",
+      "name": "Kestrel 4K Webcam",
+      "category": "webcams-mics",
+      "productType": "desk",
+      "shape": "webcam",
+      "summary": "4K sensor, auto light correction and a privacy shutter.",
+      "description": "4K sensor, auto light correction and a privacy shutter.",
+      "specs": [
+        [
+          "Resolution",
+          "4K30 / 1080p60"
+        ],
+        [
+          "Field of view",
+          "65°–90°, adjustable"
+        ],
+        [
+          "Microphones",
+          "Dual, noise reducing"
+        ],
+        [
+          "Mount",
+          "Monitor clip + tripod thread"
+        ]
+      ],
+      "attrs": {
+        "brand": "kestrel",
+        "connectors": [
+          "usb-c"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-K4W",
+          "attrs": {},
+          "price": 139,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/products/e12-kestrel-4k-webcam/main.webp",
+          "alt": "Kestrel 4K webcam in graphite with a glossy black front, glass lens and privacy shutter slider on top, standing on its folding clip mount, three-quarter view on a light grey background.",
+          "source": "assets"
+        },
+        {
+          "file": "assets/products/e12-kestrel-4k-webcam/alt.webp",
+          "alt": "Front view of the Kestrel 4K webcam showing the lens, the two microphone openings and the status light.",
+          "source": "assets"
+        }
+      ],
+      "sale": null,
+      "badges": [
+        "new"
+      ],
+      "mockId": "e12"
+    },
+    {
+      "ref": "voltaic:kestrel-1080p-webcam",
+      "slug": "kestrel-1080p-webcam",
+      "name": "Kestrel 1080p Webcam",
+      "category": "webcams-mics",
+      "productType": "desk",
+      "shape": "webcam",
+      "summary": "Full HD webcam with a wide-angle lens and built-in microphone.",
+      "description": "Full HD webcam with a wide-angle lens and built-in microphone.",
+      "specs": [
+        [
+          "Resolution",
+          "1080p30"
+        ],
+        [
+          "Field of view",
+          "78°"
+        ],
+        [
+          "Microphone",
+          "Mono"
+        ]
+      ],
+      "attrs": {
+        "brand": "kestrel",
+        "connectors": [
+          "usb-a"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-K1W",
+          "attrs": {},
+          "price": 69,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "kestrel-1080p-webcam-1.jpg",
+          "color": "graphite",
+          "scene": "studio",
+          "alt": "Kestrel 1080p Webcam, front view on a light background"
+        },
+        {
+          "file": "kestrel-1080p-webcam-2.jpg",
+          "color": "graphite",
+          "scene": "desk",
+          "alt": "Kestrel 1080p Webcam on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    },
+    {
+      "ref": "voltaic:kestrel-desk-microphone",
+      "slug": "kestrel-desk-microphone",
+      "name": "Kestrel Desk Microphone",
+      "category": "webcams-mics",
+      "productType": "desk",
+      "shape": "mic",
+      "summary": "Cardioid USB-C microphone with zero-latency headphone monitoring.",
+      "description": "Cardioid USB-C microphone with zero-latency headphone monitoring.",
+      "specs": [
+        [
+          "Pattern",
+          "Cardioid"
+        ],
+        [
+          "Resolution",
+          "24-bit / 48 kHz"
+        ],
+        [
+          "Outputs",
+          "3.5 mm headphone monitoring"
+        ]
+      ],
+      "attrs": {
+        "brand": "kestrel",
+        "connectors": [
+          "usb-c",
+          "3-5-mm-jack"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "VS-KDM",
+          "attrs": {},
+          "price": 99,
+          "stock": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "kestrel-desk-microphone-1.jpg",
+          "color": "graphite",
+          "scene": "studio",
+          "alt": "Kestrel Desk Microphone, front view on a light background"
+        },
+        {
+          "file": "kestrel-desk-microphone-2.jpg",
+          "color": "graphite",
+          "scene": "desk",
+          "alt": "Kestrel Desk Microphone on a dark desk"
+        }
+      ],
+      "sale": null,
+      "badges": []
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about",
+      "title": "About Voltaic Supply",
+      "paragraphs": [
+        "Voltaic Supply is a fictional electronics store built as a portfolio project: a headless Saleor backend, a React Router storefront and a Stripe payments app, deployed on a single server with Docker Compose.",
+        "Every brand here (Arcwave, Sonvio, Ohmline, Lumora, Kestrel) is made up, and so are the products. Product pictures are illustrations, not photos."
+      ]
+    },
+    {
+      "slug": "shipping-returns",
+      "title": "Shipping & returns",
+      "paragraphs": [
+        "Standard shipping (3–5 business days) costs $6.99; Express (2 business days) costs $19.99. We ship within the United States.",
+        "Returns: 30 days from delivery, in original condition. Refunds go back to the original card and appear as a separate credit on the statement.",
+        "This is a demo store: nothing ships and no real card is charged. Payments run in Stripe test mode."
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "paragraphs": [
+        "This is a demo store with no customer service. For questions about the project itself, see the repository README."
+      ]
+    },
+    {
+      "slug": "terms",
+      "title": "Terms of Service",
+      "paragraphs": [
+        "Demo terms for a fictional store. Orders placed here are test orders in Stripe test mode: no goods are sold, shipped or paid for with real money.",
+        "Do not enter real card numbers. Use Stripe test cards such as 4242 4242 4242 4242."
+      ]
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "paragraphs": [
+        "The store stores what you type at checkout (email, name, address) in its Saleor database so the demo order can be shown in the admin dashboard. Use made-up data.",
+        "Cookies: only essential ones for the cart, the checkout session and the order confirmation. No analytics, no advertising trackers.",
+        "Card details are entered into Stripe's Payment Element and never reach this server."
+      ]
+    }
+  ],
+  "promotion": {
+    "name": "Holiday spec deal",
+    "description": "Fixed USD discounts on selected products (demo)."
+  },
+  "extraImages": [
+    {
+      "shape": "headphones",
+      "color": "graphite",
+      "scene": "desk",
+      "out": "storefront/public/img/hero-headphones.jpg"
+    },
+    {
+      "shape": "headphones",
+      "color": "graphite",
+      "scene": "studio",
+      "out": "seed/images/category-headphones.jpg"
+    },
+    {
+      "shape": "speaker-pair",
+      "color": "graphite",
+      "scene": "studio",
+      "out": "seed/images/category-speakers.jpg"
+    },
+    {
+      "shape": "charger",
+      "color": "graphite",
+      "scene": "studio",
+      "out": "seed/images/category-chargers-cables.jpg"
+    },
+    {
+      "shape": "dock",
+      "color": "graphite",
+      "scene": "studio",
+      "out": "seed/images/category-hubs-docks.jpg"
+    },
+    {
+      "shape": "monitor",
+      "color": "graphite",
+      "scene": "studio",
+      "out": "seed/images/category-monitors.jpg"
+    },
+    {
+      "shape": "webcam",
+      "color": "graphite",
+      "scene": "studio",
+      "out": "seed/images/category-webcams-mics.jpg"
+    }
+  ]
+}

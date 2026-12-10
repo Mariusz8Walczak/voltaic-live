@@ -1,0 +1,7 @@
+/* Same specificity as the preset selector and imported after it, so brand values win. */
+:root[data-preset] {
+  --color-primary: #0f172a;
+  --color-on-primary: #ffffff;
+  --color-accent: #22d3ee;
+  --color-on-accent: #111111;
+}

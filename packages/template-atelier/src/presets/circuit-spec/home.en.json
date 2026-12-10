@@ -1,0 +1,110 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Spec sheet first",
+    "title": "Arcwave Quiet 700. 40 hours of quiet.",
+    "text": "Adaptive ANC, LDAC and multipoint Bluetooth, with every spec on the page before you buy. Now $249.",
+    "cta": {
+      "label": "See the specs",
+      "href": "/products/arcwave-quiet-700-anc-headphones"
+    },
+    "secondaryCta": {
+      "label": "All headphones",
+      "href": "/collections/headphones"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Arcwave Quiet 700 ANC Headphones",
+        "hue": 260,
+        "shape": "headphones",
+        "width": 1200,
+        "height": 900
+      }
+    }
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "truck",
+        "title": "Ships within 24 hours",
+        "text": "Free shipping over $50."
+      },
+      {
+        "icon": "shield",
+        "title": "2-year warranty",
+        "text": "Terms on every product page, before you buy."
+      },
+      {
+        "icon": "return",
+        "title": "30-day returns",
+        "text": "Free return label, no questions asked."
+      },
+      {
+        "icon": "leaf",
+        "title": "Charger in the box?",
+        "text": "We tell you, plus the wattage and USB PD support."
+      }
+    ]
+  },
+  {
+    "type": "category-tiles",
+    "title": "Shop by category",
+    "layout": "grid",
+    "categories": [
+      "headphones",
+      "speakers",
+      "chargers",
+      "hubs-docks",
+      "monitors",
+      "webcams"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Deals",
+    "title": "This week's deals",
+    "source": {
+      "ids": [
+        "e01",
+        "e11",
+        "e06",
+        "e09"
+      ]
+    },
+    "cardVariant": "classic",
+    "viewAll": {
+      "label": "All deals",
+      "href": "/search?sort=price-asc"
+    }
+  },
+  {
+    "type": "promo-banner",
+    "tone": "dark",
+    "title": "The one-cable desk",
+    "text": "A USB-C monitor, a dock and a 100 W charger: display, data and power over a single cable.",
+    "cta": {
+      "label": "Hubs & docks",
+      "href": "/collections/hubs-docks"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Top rated",
+    "title": "Best sellers",
+    "source": {
+      "sort": "featured"
+    },
+    "limit": 8,
+    "cardVariant": "compact"
+  },
+  {
+    "type": "blog-posts",
+    "title": "Buying guides",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]

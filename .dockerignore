@@ -1,0 +1,12 @@
+**/node_modules
+**/build
+**/.react-router
+.git
+.env
+.env.*
+test-results
+playwright-report
+docs
+e2e
+seed
+backups

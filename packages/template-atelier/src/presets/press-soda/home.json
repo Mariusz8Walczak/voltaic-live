@@ -1,0 +1,116 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Gazowane · na owocach i ziołach",
+    "title": "Lemoniada z charakterem, nie z cukrem.",
+    "text": "Warzymy w małych partiach, butelkujemy w szkło zwrotne. Zero alkoholu, za to dużo smaku.",
+    "cta": {
+      "label": "Lemoniady",
+      "href": "/kategoria/lemoniady"
+    },
+    "secondaryCta": {
+      "label": "Syropy",
+      "href": "/kategoria/syropy"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Butelki lemoniady",
+        "hue": 345,
+        "shape": "bottles",
+        "width": 1200,
+        "height": 900,
+        "vivid": true
+      }
+    }
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "return",
+        "title": "Szkło zwrotne",
+        "text": "Kaucja 0,50 zł za butelkę."
+      },
+      {
+        "icon": "leaf",
+        "title": "Mniej cukru",
+        "text": "Od 0 do 5,5 g na 100 ml."
+      },
+      {
+        "icon": "truck",
+        "title": "Paczkomat",
+        "text": "Do 6 butelek w jednej paczce."
+      },
+      {
+        "icon": "shield",
+        "title": "Bez alkoholu",
+        "text": "Dla wszystkich, o każdej porze."
+      }
+    ]
+  },
+  {
+    "type": "category-tiles",
+    "title": "Co pijemy?",
+    "layout": "grid",
+    "categories": [
+      "lemoniady",
+      "syropy",
+      "zestawy"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Najczęściej w skrzynkach",
+    "title": "Bestsellery",
+    "source": {
+      "ids": [
+        "s01",
+        "s04",
+        "s06",
+        "s02",
+        "s03",
+        "s05"
+      ]
+    },
+    "cardVariant": "classic"
+  },
+  {
+    "type": "promo-banner",
+    "tone": "accent",
+    "title": "Skrzynka degustacyjna 12 butelek",
+    "text": "Trzy smaki po cztery butelki. Najlepszy sposób, żeby wybrać ulubiony.",
+    "cta": {
+      "label": "Do skrzynki",
+      "href": "/kategoria/zestawy"
+    }
+  },
+  {
+    "type": "story",
+    "eyebrow": "Warzelnia",
+    "title": "Syrop gotujemy, lemoniadę gazujemy na zimno",
+    "text": "Owoce i zioła kupujemy od trzech gospodarstw. Każda partia ma numer, który znajdziesz na etykiecie.",
+    "image": {
+      "placeholder": {
+        "label": "Warzelnia lemoniad",
+        "hue": 50,
+        "shape": "bottle",
+        "width": 1000,
+        "height": 750,
+        "vivid": true
+      }
+    },
+    "cta": {
+      "label": "O lemoniadowni",
+      "href": "/strona/o-nas"
+    }
+  },
+  {
+    "type": "blog-posts",
+    "title": "Mocktaile i nie tylko",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]

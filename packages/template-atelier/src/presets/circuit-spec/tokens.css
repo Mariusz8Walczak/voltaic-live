@@ -1,0 +1,28 @@
+/*
+ * Preset circuit-spec - Circuit Spec — elektronika, AGD, sprzęt z parametrami.
+ * Own design (ADR-006): reference demos inform layout only, nothing copied.
+ */
+:root[data-preset="circuit-spec"] {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #eceff3;
+  --color-text: #0f172a;
+  --color-text-muted: #55627a;
+  --color-border: #dde2ea;
+  --color-primary: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-accent: #1d4ed8;
+  --color-on-accent: #ffffff;
+  --color-sale: #c81e1e;
+
+  --font-body: "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-heading: "Segoe UI Variable Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-weight-heading: 700;
+  --letter-spacing-heading: -0.01em;
+
+  --radius-button: 8px;
+  --radius-card: 10px;
+  --radius-md: 8px;
+  --card-ratio: 1 / 1;
+  --grid-columns: 4;
+}

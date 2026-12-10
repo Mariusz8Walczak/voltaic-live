@@ -1,0 +1,28 @@
+/*
+ * Preset remedy-herbal - Remedy Herbal — zioła i herbaty ziołowe (żywność, bez oświadczeń zdrowotnych).
+ * Own design (ADR-006): reference demos inform layout only, nothing copied.
+ */
+:root[data-preset="remedy-herbal"] {
+  --color-bg: #f8f7f1;
+  --color-surface: #eceee2;
+  --color-surface-2: #dfe3cf;
+  --color-text: #20281f;
+  --color-text-muted: #5a6356;
+  --color-border: #dcdfcd;
+  --color-primary: #3d5a3a;
+  --color-on-primary: #ffffff;
+  --color-accent: #7a4e2d;
+  --color-on-accent: #ffffff;
+  --color-sale: #a3341f;
+
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-heading: "Georgia", "Iowan Old Style", serif;
+  --font-weight-heading: 500;
+  --letter-spacing-heading: 0;
+
+  --radius-button: 6px;
+  --radius-card: 8px;
+  --radius-md: 6px;
+  --card-ratio: 4 / 5;
+  --grid-columns: 4;
+}

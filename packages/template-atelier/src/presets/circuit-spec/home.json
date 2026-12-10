@@ -1,0 +1,108 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Nowość",
+    "title": "Nova 8 Pro. Teleobiektyw 5×.",
+    "text": "Ramka tytanowa, 5 lat aktualizacji, ekran 120 Hz. Przy zakupie odbierzemy stary telefon.",
+    "cta": {
+      "label": "Sprawdź",
+      "href": "/produkt/smartfon-nova-8-pro"
+    },
+    "secondaryCta": {
+      "label": "Wszystkie smartfony",
+      "href": "/kategoria/smartfony"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Smartfon Nova 8 Pro",
+        "hue": 220,
+        "shape": "phone",
+        "width": 1200,
+        "height": 900
+      }
+    }
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "truck",
+        "title": "Wysyłka w 24 h",
+        "text": "Darmowa od 99 zł."
+      },
+      {
+        "icon": "shield",
+        "title": "Gwarancja 24 mies.",
+        "text": "Serwis producenta w Polsce."
+      },
+      {
+        "icon": "return",
+        "title": "30 dni na zwrot",
+        "text": "Bez podawania przyczyny."
+      },
+      {
+        "icon": "leaf",
+        "title": "Odbiór zużytego sprzętu",
+        "text": "Bezpłatnie przy dostawie."
+      }
+    ]
+  },
+  {
+    "type": "category-tiles",
+    "title": "Kategorie",
+    "layout": "grid",
+    "categories": [
+      "smartfony",
+      "laptopy",
+      "audio",
+      "smartwatche"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Okazje",
+    "title": "Promocje tygodnia",
+    "source": {
+      "ids": [
+        "e06",
+        "e03",
+        "e01",
+        "e04"
+      ]
+    },
+    "cardVariant": "classic",
+    "viewAll": {
+      "label": "Wszystkie promocje",
+      "href": "/szukaj?sort=price-asc"
+    }
+  },
+  {
+    "type": "promo-banner",
+    "tone": "dark",
+    "title": "Raty 0% na laptopy",
+    "text": "10 rat bez odsetek przy zamówieniu powyżej 2000 zł.",
+    "cta": {
+      "label": "Laptopy",
+      "href": "/kategoria/laptopy"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Polecane",
+    "title": "Bestsellery",
+    "source": {
+      "sort": "featured"
+    },
+    "limit": 8,
+    "cardVariant": "compact"
+  },
+  {
+    "type": "blog-posts",
+    "title": "Poradniki",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]

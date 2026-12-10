@@ -1,0 +1,30 @@
+# Local development only: run checkout end to end without Stripe keys, against the Stripe simulator that ships
+# with saleor-stripe-payments (scripts/fake_stripe.py, NOT Stripe):
+#   docker compose -f docker-compose.yml -f docker-compose.simulator.yml --profile payments up -d --build
+#   STRIPE_SIMULATOR_URL=http://127.0.0.1:12400 pnpm dev      (storefront shows "simulate payment" buttons)
+# The keys below are the simulator's placeholders, not credentials.
+x-sim: &sim
+  STRIPE_SECRET_KEY: sk_test_local_simulator
+  STRIPE_PUBLISHABLE_KEY: pk_test_local_simulator
+  STRIPE_WEBHOOK_SECRETS: whsec_local_voltaic_simulator
+  STRIPE_API_BASE: http://fake-stripe.vlive.internal:12300
+
+services:
+  payments:
+    environment: *sim
+    depends_on:
+      fake-stripe: { condition: service_started }
+
+  fake-stripe:
+    build: ../saleor-stripe-payments
+    profiles: ["payments"]
+    command: ["python", "/app/scripts/fake_stripe.py"]
+    volumes: ["../saleor-stripe-payments/scripts:/app/scripts:ro"]
+    environment:
+      FAKE_STRIPE_PORT: "12300"
+      FAKE_STRIPE_WEBHOOK_URL: http://payments.vlive.internal:8200/api/webhooks/stripe
+      FAKE_STRIPE_WEBHOOK_SECRET: whsec_local_voltaic_simulator
+    ports: ["127.0.0.1:12400:12300"]
+    networks:
+      default:
+        aliases: [fake-stripe.vlive.internal]

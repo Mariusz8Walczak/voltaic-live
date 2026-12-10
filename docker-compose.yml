@@ -1,0 +1,159 @@
+# Local development stack (compose project "vlive").
+#   docker compose up -d            -> Saleor API 127.0.0.1:8000, dashboard 127.0.0.1:9000/dashboard/, Postgres :5632, Redis :6579
+#   docker compose run --rm seed    -> idempotent catalog seed (see seed/README.md)
+# The storefront runs on the host during development (pnpm dev -> :5190); the production stack
+# (docker-compose.prod.yml) builds it into a container. Versions: docs/reference/versions.md.
+name: vlive
+
+x-saleor-env: &saleor-env
+  DEBUG: "True"                      # dev only: serves /media and the GraphQL playground
+  SECRET_KEY: ${SALEOR_SECRET_KEY:?run scripts/init-env.sh first}
+  DATABASE_URL: postgres://saleor:${POSTGRES_PASSWORD:?run scripts/init-env.sh first}@db:5432/saleor
+  CACHE_URL: redis://cache:6379/0
+  CELERY_BROKER_URL: redis://cache:6379/1
+  DEFAULT_CHANNEL_SLUG: default-channel
+  ALLOWED_HOSTS: localhost,127.0.0.1,api,api.vlive.localhost
+  ALLOWED_CLIENT_HOSTS: localhost,127.0.0.1
+  # One URL that works for browsers (Chromium/Firefox resolve *.localhost to loopback) and for containers (network
+  # alias on `api`): Saleor puts it in media URLs and in the Saleor-Api-Url header the payments app calls back.
+  PUBLIC_URL: http://api.vlive.localhost:8000/
+  DASHBOARD_URL: http://127.0.0.1:9000/dashboard/
+  DEFAULT_FROM_EMAIL: noreply@voltaic.test
+  # Webhooks go to the payments app on the private compose network: allow private targets locally.
+  HTTP_IP_FILTER_ENABLED: "False"
+  HTTP_IP_FILTER_ALLOW_LOOPBACK_IPS: "True"
+
+services:
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: saleor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: saleor
+    ports: ["127.0.0.1:5632:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saleor -d saleor"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  cache:
+    image: valkey/valkey:8.1.13-alpine
+    ports: ["127.0.0.1:6579:6379"]
+    volumes: [cache:/data]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    image: ghcr.io/saleor/saleor:3.23.53
+    environment:
+      <<: *saleor-env
+      DJANGO_SUPERUSER_EMAIL: ${SALEOR_ADMIN_EMAIL:?run scripts/init-env.sh first}
+      DJANGO_SUPERUSER_PASSWORD: ${SALEOR_ADMIN_PASSWORD:?run scripts/init-env.sh first}
+    # Migrations + an idempotent superuser (createsuperuser fails harmlessly when the user exists).
+    command: sh -c "python manage.py migrate --no-input && (python manage.py createsuperuser --no-input || true)"
+    depends_on:
+      db: { condition: service_healthy }
+      cache: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    image: ghcr.io/saleor/saleor:3.23.53
+    environment: *saleor-env
+    ports: ["127.0.0.1:8000:8000"]
+    networks:
+      default:
+        aliases: [api.vlive.localhost]
+    volumes: [media:/app/media]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  worker:
+    image: ghcr.io/saleor/saleor:3.23.53
+    command: celery -A saleor --app=saleor.celeryconf:app worker --loglevel=info
+    environment: *saleor-env
+    volumes: [media:/app/media]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      cache: { condition: service_healthy, restart: true }   # Celery stalls if the broker is recreated under it
+    restart: unless-stopped
+
+  # Celery beat in its own container (promotion prices, search index, checkout expiry run on its schedule).
+  scheduler:
+    image: ghcr.io/saleor/saleor:3.23.53
+    command: celery -A saleor --app=saleor.celeryconf:app beat --loglevel=info --schedule=/tmp/celerybeat-schedule
+    environment: *saleor-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      cache: { condition: service_healthy, restart: true }   # Celery stalls if the broker is recreated under it
+    restart: unless-stopped
+
+  dashboard:
+    image: ghcr.io/saleor/saleor-dashboard:3.23.47
+    environment:
+      API_URL: http://127.0.0.1:8000/graphql/
+    ports: ["127.0.0.1:9000:80"]
+    restart: unless-stopped
+
+  # Payments: the saleor-stripe-payments app, built from the sibling repo (profile "payments":
+  #   docker compose --profile payments up -d && docker compose --profile tools run --rm seed --install-payments-app).
+  # Without STRIPE_* keys it runs and tells the storefront that payments are not configured.
+  payments-db:
+    image: postgres:17.12-alpine
+    profiles: ["payments"]
+    environment: { PGPASSWORD: "${POSTGRES_PASSWORD}" }
+    command: sh -c "psql -h db -U saleor -tc \"SELECT 1 FROM pg_database WHERE datname='payments'\" | grep -q 1 || psql -h db -U saleor -c 'CREATE DATABASE payments'"
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  payments:
+    build: ../saleor-stripe-payments
+    profiles: ["payments"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://saleor:${POSTGRES_PASSWORD}@db/payments
+      APP_PUBLIC_URL: http://127.0.0.1:8300
+      # Saleor validates webhook/manifest URLs like Django URLField: the host needs a dot, hence the alias.
+      APP_INTERNAL_URL: http://payments.vlive.internal:8200
+      SALEOR_API_URL_ALLOWLIST: http://api.vlive.localhost:8000/graphql/
+      APP_TOKEN_ENCRYPTION_KEY: ${PAYMENTS_TOKEN_ENCRYPTION_KEY:?run scripts/init-env.sh}
+      ADMIN_API_TOKEN: ${PAYMENTS_ADMIN_TOKEN:?run scripts/init-env.sh}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+      STRIPE_WEBHOOK_SECRETS: ${STRIPE_WEBHOOK_SECRETS:-}
+      ALLOWED_CURRENCIES: usd
+      LOG_LEVEL: INFO
+    ports: ["127.0.0.1:8300:8200"]
+    networks:
+      default:
+        aliases: [payments.vlive.internal]
+    depends_on:
+      payments-db: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  # One-off: docker compose run --rm seed
+  seed:
+    build: ./seed
+    profiles: ["tools"]
+    environment:
+      SALEOR_API_URL: http://api:8000/graphql/
+      SALEOR_ADMIN_EMAIL: ${SALEOR_ADMIN_EMAIL}
+      SALEOR_ADMIN_PASSWORD: ${SALEOR_ADMIN_PASSWORD}
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db:
+  cache:
+  media:

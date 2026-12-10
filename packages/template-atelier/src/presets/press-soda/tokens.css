@@ -1,0 +1,28 @@
+/*
+ * Preset press-soda - Press Soda — lemoniady rzemieślnicze i syropy (bez alkoholu).
+ * Own design (ADR-006): reference demos inform layout only, nothing copied.
+ */
+:root[data-preset="press-soda"] {
+  --color-bg: #fffef9;
+  --color-surface: #fdf3d8;
+  --color-surface-2: #f8e3a6;
+  --color-text: #1c1a33;
+  --color-text-muted: #55536e;
+  --color-border: #efe3bd;
+  --color-primary: #1c1a33;
+  --color-on-primary: #fffef9;
+  --color-accent: #d2245a;
+  --color-on-accent: #ffffff;
+  --color-sale: #b42318;
+
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-heading: "Arial Black", "Segoe UI Black", "Segoe UI", system-ui, sans-serif;
+  --font-weight-heading: 900;
+  --letter-spacing-heading: -0.02em;
+
+  --radius-button: 999px;
+  --radius-card: 18px;
+  --radius-md: 12px;
+  --card-ratio: 4 / 5;
+  --grid-columns: 4;
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Delivered tomorrow",
+    "title": "Picked yesterday. On your table tomorrow.",
+    "text": "Order by 8 p.m. and we'll deliver tomorrow in the 2-hour window you choose. Reorder last week's basket in one click.",
+    "cta": {
+      "label": "Start shopping",
+      "href": "/collections/vegetables"
+    },
+    "secondaryCta": {
+      "label": "Weekly produce boxes",
+      "href": "/collections/produce-boxes"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Box of fresh vegetables",
+        "hue": 95,
+        "shape": "basket",
+        "width": 1200,
+        "height": 900,
+        "vivid": true
+      }
+    }
+  },
+  {
+    "type": "category-tiles",
+    "title": "Aisles",
+    "layout": "grid",
+    "categories": [
+      "vegetables",
+      "fruit",
+      "bakery",
+      "dairy-eggs",
+      "pantry",
+      "produce-boxes"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Bought every week",
+    "title": "Weekly staples",
+    "source": {
+      "ids": [
+        "g07",
+        "g04",
+        "g03",
+        "g09",
+        "g08",
+        "g12"
+      ]
+    },
+    "cardVariant": "compact",
+    "viewAll": {
+      "label": "All products",
+      "href": "/search"
+    }
+  },
+  {
+    "type": "promo-banner",
+    "tone": "accent",
+    "title": "Medium produce box: $39",
+    "text": "About 15 lb of seasonal vegetables and fruit for 2–3 people. Skip or pause any week.",
+    "cta": {
+      "label": "Get a box",
+      "href": "/collections/produce-boxes"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "In season now",
+    "title": "Seasonal picks",
+    "source": {
+      "sort": "newest"
+    },
+    "limit": 6,
+    "cardVariant": "compact"
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "truck",
+        "title": "2-hour delivery windows",
+        "text": "Pick your time at checkout. Free over $75."
+      },
+      {
+        "icon": "leaf",
+        "title": "Field to table in 24 hours",
+        "text": "We harvest the day before delivery."
+      },
+      {
+        "icon": "shield",
+        "title": "Allergens in plain text",
+        "text": "All 9 major US allergens, sesame included, listed on every product."
+      },
+      {
+        "icon": "return",
+        "title": "Freshness guarantee",
+        "text": "Not fresh? We'll refund it."
+      }
+    ]
+  },
+  {
+    "type": "story",
+    "eyebrow": "Our farms",
+    "title": "We know every grower by name",
+    "text": "We work with 14 farms within 50 miles and pay them fairly, up front.",
+    "image": {
+      "placeholder": {
+        "label": "Vegetable field",
+        "hue": 100,
+        "shape": "basket",
+        "width": 1000,
+        "height": 750,
+        "vivid": true
+      }
+    },
+    "cta": {
+      "label": "About the market",
+      "href": "/pages/about"
+    },
+    "reverse": true
+  },
+  {
+    "type": "blog-posts",
+    "title": "Recipes & what's in season",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]

@@ -1,0 +1,26 @@
+/*
+ * Preset hearth-classic - warm, natural, craft furniture & interiors.
+ * Own design: earthy palette, serif headings, generous whitespace.
+ */
+:root[data-preset="hearth-classic"] {
+  --color-bg: #fbf9f5;
+  --color-surface: #f3efe7;
+  --color-surface-2: #e8e1d4;
+  --color-text: #2a2621;
+  --color-text-muted: #6b645a;
+  --color-border: #ddd5c6;
+  --color-primary: #2a2621;
+  --color-on-primary: #fbf9f5;
+  --color-accent: #9a5b2e;
+  --color-on-accent: #ffffff;
+  --color-sale: #a3341f;
+
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-weight-heading: 500;
+  --letter-spacing-heading: 0;
+
+  --radius-button: 999px;
+  --radius-card: 2px;
+  --card-ratio: 4 / 5;
+  --grid-columns: 4;
+}

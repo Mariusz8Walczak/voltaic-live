@@ -1,0 +1,133 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Dowóz jutro rano",
+    "title": "Warzywa prosto z pola, chleb prosto z pieca.",
+    "text": "Zamów do 20:00, przywieziemy jutro w wybranym oknie dwugodzinnym.",
+    "cta": {
+      "label": "Zrób zakupy",
+      "href": "/kategoria/warzywa"
+    },
+    "secondaryCta": {
+      "label": "Skrzynki na tydzień",
+      "href": "/kategoria/skrzynki"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Skrzynka warzyw",
+        "hue": 95,
+        "shape": "basket",
+        "width": 1200,
+        "height": 900,
+        "vivid": true
+      }
+    }
+  },
+  {
+    "type": "category-tiles",
+    "title": "Działy",
+    "layout": "grid",
+    "categories": [
+      "warzywa",
+      "owoce",
+      "pieczywo",
+      "nabial",
+      "skrzynki"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Kupowane co tydzień",
+    "title": "Najczęściej w koszyku",
+    "source": {
+      "ids": [
+        "g07",
+        "g04",
+        "g03",
+        "g01",
+        "g08",
+        "g10"
+      ]
+    },
+    "cardVariant": "compact",
+    "viewAll": {
+      "label": "Wszystkie produkty",
+      "href": "/szukaj"
+    }
+  },
+  {
+    "type": "promo-banner",
+    "tone": "accent",
+    "title": "Skrzynka M za 89 zł",
+    "text": "7 kg sezonowych warzyw i owoców dla 2–3 osób. Pauza w każdej chwili.",
+    "cta": {
+      "label": "Zamów skrzynkę",
+      "href": "/kategoria/skrzynki"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Teraz w sezonie",
+    "title": "Sezonowe",
+    "source": {
+      "sort": "newest"
+    },
+    "limit": 6,
+    "cardVariant": "compact"
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "truck",
+        "title": "Dowóz w oknie 2 h",
+        "text": "Wybierasz godzinę przy zamówieniu."
+      },
+      {
+        "icon": "leaf",
+        "title": "Z pola w 24 h",
+        "text": "Zbieramy dzień przed dowozem."
+      },
+      {
+        "icon": "shield",
+        "title": "Gwarancja świeżości",
+        "text": "Nie smakuje? Oddamy pieniądze."
+      },
+      {
+        "icon": "return",
+        "title": "Torby zwrotne",
+        "text": "Odbieramy przy kolejnej dostawie."
+      }
+    ]
+  },
+  {
+    "type": "story",
+    "eyebrow": "Gospodarstwo",
+    "title": "Znamy każdego dostawcę z imienia",
+    "text": "Współpracujemy z 14 gospodarstwami w promieniu 50 km. Płacimy im uczciwie i z góry.",
+    "image": {
+      "placeholder": {
+        "label": "Pole warzyw",
+        "hue": 100,
+        "shape": "basket",
+        "width": 1000,
+        "height": 750,
+        "vivid": true
+      }
+    },
+    "cta": {
+      "label": "O gospodarstwie",
+      "href": "/strona/o-nas"
+    },
+    "reverse": true
+  },
+  {
+    "type": "blog-posts",
+    "title": "Przepisy i sezon",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]

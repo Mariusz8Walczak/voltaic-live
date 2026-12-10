@@ -1,0 +1,9 @@
+# Local rehearsal of the production stack (DOMAIN=vlive.localhost, CADDY_TLS="tls internal"); never on a server.
+# The payments app calls Saleor at https://api.<DOMAIN>, which locally carries a certificate from Caddy's own CA:
+# trust that CA (exported once with scripts/export-local-ca.sh) only here.
+services:
+  payments:
+    environment:
+      SSL_CERT_FILE: /local-ca/root.crt
+    volumes:
+      - ./deploy/local/caddy-root.crt:/local-ca/root.crt:ro

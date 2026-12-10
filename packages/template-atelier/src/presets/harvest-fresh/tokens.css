@@ -1,0 +1,28 @@
+/*
+ * Preset harvest-fresh - Harvest Fresh — żywność świeża, warzywa, piekarnie, delikatesy.
+ * Own design (ADR-006): reference demos inform layout only, nothing copied.
+ */
+:root[data-preset="harvest-fresh"] {
+  --color-bg: #fbfcf7;
+  --color-surface: #f0f5e6;
+  --color-surface-2: #e1ecd0;
+  --color-text: #1f2a17;
+  --color-text-muted: #566349;
+  --color-border: #dfe7d2;
+  --color-primary: #2f6b1f;
+  --color-on-primary: #ffffff;
+  --color-accent: #2f6b1f;
+  --color-on-accent: #ffffff;
+  --color-sale: #b42318;
+
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-heading: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-weight-heading: 700;
+  --letter-spacing-heading: -0.01em;
+
+  --radius-button: 10px;
+  --radius-card: 14px;
+  --radius-md: 10px;
+  --card-ratio: 1 / 1;
+  --grid-columns: 5;
+}

@@ -1,0 +1,159 @@
+[
+  {
+    "type": "hero",
+    "layout": "full",
+    "eyebrow": "Kolekcja jesień–zima 2026",
+    "title": "Len, wełna, spokój.",
+    "text": "Rzeczy na lata, szyte w małych seriach w Polsce.",
+    "cta": {
+      "label": "Kobiety",
+      "href": "/kategoria/kobiety"
+    },
+    "secondaryCta": {
+      "label": "Mężczyźni",
+      "href": "/kategoria/mezczyzni"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Kampania jesień–zima",
+        "hue": 25,
+        "shape": "dress",
+        "width": 1600,
+        "height": 900
+      }
+    }
+  },
+  {
+    "type": "category-tiles",
+    "title": "Kategorie",
+    "layout": "mosaic",
+    "categories": [
+      "kobiety",
+      "mezczyzni",
+      "buty",
+      "dodatki"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Właśnie dotarło",
+    "title": "Nowości",
+    "source": {
+      "sort": "newest"
+    },
+    "limit": 8,
+    "cardVariant": "editorial",
+    "viewAll": {
+      "label": "Zobacz wszystkie",
+      "href": "/szukaj?sort=newest"
+    }
+  },
+  {
+    "type": "lookbook",
+    "title": "Zestaw tygodnia",
+    "image": {
+      "placeholder": {
+        "label": "Lookbook — zestaw tygodnia",
+        "hue": 30,
+        "shape": "scene",
+        "width": 1400,
+        "height": 900
+      }
+    },
+    "hotspots": [
+      {
+        "x": 30,
+        "y": 40,
+        "productId": "f03"
+      },
+      {
+        "x": 55,
+        "y": 70,
+        "productId": "f04"
+      },
+      {
+        "x": 75,
+        "y": 85,
+        "productId": "f08"
+      }
+    ]
+  },
+  {
+    "type": "promo-banner",
+    "tone": "accent",
+    "title": "−20% na drugą rzecz z kolekcji Baza",
+    "text": "Do niedzieli, kod BAZA20.",
+    "cta": {
+      "label": "Kolekcja Baza",
+      "href": "/szukaj?linia=baza"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Wracają najczęściej",
+    "title": "Bestsellery",
+    "source": {
+      "ids": [
+        "f03",
+        "f08",
+        "f06",
+        "f10",
+        "f01",
+        "f02"
+      ]
+    },
+    "cardVariant": "editorial"
+  },
+  {
+    "type": "story",
+    "eyebrow": "Pracownia",
+    "title": "Szyjemy blisko, krótko i uczciwie",
+    "text": "Każda rzecz ma kartę: skąd materiał, kto szył, ile kosztowało. Bez sezonowych wyprzedaży co tydzień.",
+    "image": {
+      "placeholder": {
+        "label": "Szwalnia",
+        "hue": 30,
+        "shape": "shirt",
+        "width": 1000,
+        "height": 750
+      }
+    },
+    "cta": {
+      "label": "O marce",
+      "href": "/strona/o-nas"
+    }
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "truck",
+        "title": "Darmowa dostawa",
+        "text": "Od 300 zł, w 24 godziny."
+      },
+      {
+        "icon": "return",
+        "title": "30 dni na zwrot",
+        "text": "Wymiana rozmiaru gratis."
+      },
+      {
+        "icon": "leaf",
+        "title": "Certyfikowane materiały",
+        "text": "GOTS, RWS, denim z recyklingu."
+      },
+      {
+        "icon": "shield",
+        "title": "Bezpieczne płatności",
+        "text": "BLIK, karty, przelewy."
+      }
+    ]
+  },
+  {
+    "type": "blog-posts",
+    "title": "Journal",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]

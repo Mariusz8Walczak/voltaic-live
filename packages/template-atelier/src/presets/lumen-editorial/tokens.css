@@ -1,0 +1,28 @@
+/*
+ * Preset lumen-editorial - Lumen Editorial — biżuteria, zegarki, dobra premium.
+ * Own design (ADR-006): reference demos inform layout only, nothing copied.
+ */
+:root[data-preset="lumen-editorial"] {
+  --color-bg: #fbfaf7;
+  --color-surface: #f3f0ea;
+  --color-surface-2: #e7e1d6;
+  --color-text: #1d1b18;
+  --color-text-muted: #6d675e;
+  --color-border: #e4ddd0;
+  --color-primary: #1d1b18;
+  --color-on-primary: #fbfaf7;
+  --color-accent: #8a6a2f;
+  --color-on-accent: #ffffff;
+  --color-sale: #9f2a1d;
+
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Didot", "Bodoni MT", "Playfair Display", Georgia, serif;
+  --font-weight-heading: 400;
+  --letter-spacing-heading: 0.01em;
+
+  --radius-button: 0;
+  --radius-card: 0;
+  --radius-md: 2px;
+  --card-ratio: 1 / 1;
+  --grid-columns: 3;
+}

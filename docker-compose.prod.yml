@@ -1,0 +1,229 @@
+# Production stack for one Linux server: docker compose -f docker-compose.prod.yml --env-file .env.prod ...
+# Use ./deploy.sh rather than calling this directly (it runs migrations first and waits for health checks).
+# Only Caddy publishes ports; everything else is on the internal network.
+name: vlive-prod
+
+x-restart: &restart
+  restart: unless-stopped
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+x-saleor-env: &saleor-env
+  DEBUG: "False"
+  SECRET_KEY: ${SALEOR_SECRET_KEY:?set in .env.prod}
+  RSA_PRIVATE_KEY: ${RSA_PRIVATE_KEY:?set in .env.prod (scripts/init-env.sh --prod generates it)}
+  DATABASE_URL: postgres://saleor:${POSTGRES_PASSWORD:?set in .env.prod}@db:5432/saleor
+  CACHE_URL: redis://cache:6379/0
+  CELERY_BROKER_URL: redis://cache:6379/1
+  # "api" = storefront SSR and seed calls on the internal network.
+  ALLOWED_HOSTS: api.${DOMAIN:?set in .env.prod},api
+  ALLOWED_CLIENT_HOSTS: shop.${DOMAIN},dashboard.${DOMAIN}
+  PUBLIC_URL: https://api.${DOMAIN}/
+  DASHBOARD_URL: https://dashboard.${DOMAIN}/dashboard/
+  DEFAULT_CHANNEL_SLUG: default-channel
+  DEFAULT_FROM_EMAIL: noreply@${DOMAIN}
+  # Saleor's SSRF filter blocks webhook targets on private IPs; the only app is our payments container on the
+  # internal network, so the filter is off. Do not install third-party apps on this instance with it off.
+  HTTP_IP_FILTER_ENABLED: "False"
+  DJANGO_SUPERUSER_EMAIL: ${SALEOR_ADMIN_EMAIL:?set in .env.prod}
+  DJANGO_SUPERUSER_PASSWORD: ${SALEOR_ADMIN_PASSWORD:?set in .env.prod}
+
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    <<: [*restart, *logging]
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set in .env.prod}
+      CADDY_TLS: ${CADDY_TLS:-}
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+      - media:/srv/media:ro
+    networks:
+      default:
+        # Containers that call the public URLs (the payments app calls Saleor at its PUBLIC_URL) reach Caddy directly.
+        aliases: ["api.${DOMAIN}", "pay.${DOMAIN}", "shop.${DOMAIN}"]
+    depends_on: [storefront, api, dashboard, payments]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 15s
+      retries: 5
+
+  db:
+    image: postgres:17.12-alpine
+    <<: [*restart, *logging]
+    environment:
+      POSTGRES_USER: saleor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: saleor
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saleor -d saleor"]
+      interval: 5s
+      retries: 20
+
+  cache:
+    image: valkey/valkey:8.1.13-alpine
+    <<: [*restart, *logging]
+    command: ["valkey-server", "--save", "60", "1000", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes: [cache:/data]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  # Run by deploy.sh before `up` (profile keeps `up` from re-running it): migrations + first staff account
+  # + the payments app database.
+  migrate:
+    image: ghcr.io/saleor/saleor:3.23.53
+    profiles: ["ops"]
+    environment: *saleor-env
+    command:
+      - sh
+      - -c
+      - >-
+        python manage.py migrate --noinput &&
+        (python manage.py createsuperuser --no-input || echo "staff account exists") &&
+        python -c "import os,psycopg; c=psycopg.connect(os.environ['DATABASE_URL'], autocommit=True);
+        c.execute(\"SELECT 1 FROM pg_database WHERE datname='payments'\").fetchone() or c.execute('CREATE DATABASE payments')"
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    image: ghcr.io/saleor/saleor:3.23.53
+    <<: [*restart, *logging]
+    environment: *saleor-env
+    volumes: [media:/app/media]
+    depends_on:
+      db: { condition: service_healthy }
+      cache: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request as u;u.urlopen(u.Request('http://127.0.0.1:8000/health/', headers={'X-Forwarded-Proto': 'https'}), timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  worker:
+    image: ghcr.io/saleor/saleor:3.23.53
+    <<: [*restart, *logging]
+    command: celery -A saleor --app=saleor.celeryconf:app worker --loglevel=info --concurrency=2
+    environment: *saleor-env
+    volumes: [media:/app/media]
+    depends_on:
+      db: { condition: service_healthy }
+      # restart: true - Celery (beat especially) silently stalls when the broker is recreated underneath it.
+      cache: { condition: service_healthy, restart: true }
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A saleor.celeryconf:app inspect ping -d celery@$$HOSTNAME --timeout 10 | grep -q pong"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+
+  # Celery beat in its own container: periodic tasks (promotion price recalculation, cleanups).
+  scheduler:
+    image: ghcr.io/saleor/saleor:3.23.53
+    <<: [*restart, *logging]
+    command: celery -A saleor --app=saleor.celeryconf:app beat --loglevel=info --schedule=/tmp/celerybeat-schedule
+    environment: *saleor-env
+    depends_on:
+      db: { condition: service_healthy }
+      cache: { condition: service_healthy, restart: true }
+
+  dashboard:
+    image: ghcr.io/saleor/saleor-dashboard:3.23.47
+    <<: [*restart, *logging]
+    environment:
+      API_URL: https://api.${DOMAIN}/graphql/
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/dashboard/ || exit 1"]
+      interval: 30s
+      retries: 5
+
+  storefront:
+    build:
+      context: .
+      dockerfile: storefront/Dockerfile
+      args:
+        VITE_SHOP_ORIGIN: https://shop.${DOMAIN}
+    image: voltaic-storefront:latest
+    <<: [*restart, *logging]
+    environment:
+      SALEOR_API_URL: http://api:8000/graphql/
+      # PUBLIC_URL is https, so Saleor redirects plain HTTP; this private-network hop declares the proxy scheme.
+      SALEOR_FORWARDED_PROTO: https
+      SALEOR_CHANNEL: default-channel
+      COOKIE_SECRET: ${COOKIE_SECRET:?set in .env.prod}
+      PAYMENT_GATEWAY_ID: saleor.app.stripe-payments
+      STATEMENT_DESCRIPTOR_PREFIX: ${STATEMENT_DESCRIPTOR_PREFIX:-VOLTAIC}
+    depends_on:
+      api: { condition: service_healthy }
+
+  payments:
+    build: ${PAYMENTS_APP_PATH:-../saleor-stripe-payments}
+    image: saleor-stripe-payments:latest
+    <<: [*restart, *logging]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://saleor:${POSTGRES_PASSWORD}@db/payments
+      APP_PUBLIC_URL: https://pay.${DOMAIN}
+      APP_INTERNAL_URL: http://payments.vlive.internal:8200
+      SALEOR_API_URL_ALLOWLIST: https://api.${DOMAIN}/graphql/
+      APP_TOKEN_ENCRYPTION_KEY: ${PAYMENTS_TOKEN_ENCRYPTION_KEY:?set in .env.prod}
+      ADMIN_API_TOKEN: ${PAYMENTS_ADMIN_TOKEN:?set in .env.prod}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+      STRIPE_WEBHOOK_SECRETS: ${STRIPE_WEBHOOK_SECRETS:-}
+      ALLOWED_CURRENCIES: usd
+      LOG_LEVEL: INFO
+    networks:
+      default:
+        aliases: [payments.vlive.internal]
+    depends_on:
+      db: { condition: service_healthy }
+
+  backup:
+    image: postgres:17.12-alpine
+    <<: [*restart, *logging]
+    entrypoint: ["/bin/sh", "/loop.sh"]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_HOUR_UTC: ${BACKUP_HOUR_UTC:-03}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+    volumes:
+      - ./deploy/backup/loop.sh:/loop.sh:ro
+      - ./deploy/backup/backup.sh:/backup.sh:ro
+      - ./deploy/backup/restore.sh:/restore.sh:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+      - media:/media
+    depends_on:
+      db: { condition: service_healthy }
+
+  # One-off: ./deploy.sh --seed  (catalog) / --install-payments-app
+  seed:
+    build: ./seed
+    profiles: ["tools"]
+    environment:
+      SALEOR_API_URL: http://api:8000/graphql/
+      SALEOR_FORWARDED_PROTO: https
+      SALEOR_ADMIN_EMAIL: ${SALEOR_ADMIN_EMAIL}
+      SALEOR_ADMIN_PASSWORD: ${SALEOR_ADMIN_PASSWORD}
+      PAYMENTS_MANIFEST_URL: http://payments.vlive.internal:8200/api/manifest
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db:
+  cache:
+  media:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,266 @@
+{
+  "categories": {
+    "chargers-cables": {
+      "alt": "Ohmline 100 W charger in graphite, Ohmline 65 W GaN charger in silver and a coiled Ohmline braided USB-C cable arranged together on a light grey studio background.",
+      "file": "assets/categories/chargers.webp"
+    },
+    "headphones": {
+      "alt": "Arcwave Quiet 700 headphones in graphite, Arcwave Studio open-back headphones and the Arcwave Buds Pro case with earbuds grouped together on a light grey studio background.",
+      "file": "assets/categories/headphones.webp"
+    },
+    "hubs-docks": {
+      "alt": "Ohmline Thunderbolt 4 dock in graphite with the space-grey Ohmline 8-in-1 USB-C hub and its braided cable in front of it, on a light grey studio background.",
+      "file": "assets/categories/hubs-docks.webp"
+    },
+    "monitors": {
+      "alt": "Lumora 27-inch 4K monitor on its silver stand seen from the front-left, with a Kestrel webcam standing on the desk beside its base, on a light grey studio background.",
+      "file": "assets/categories/monitors.webp"
+    },
+    "speakers": {
+      "alt": "Arcwave desk speaker pair in sand behind an Arcwave Go portable speaker in graphite lying in front, on a light grey studio background.",
+      "file": "assets/categories/speakers.webp"
+    },
+    "webcams-mics": {
+      "alt": "Kestrel 4K webcam in graphite seen from the front-left, showing the glass lens, privacy shutter and folding clip mount, on a light grey studio background.",
+      "file": "assets/categories/webcams.webp"
+    }
+  },
+  "generator": "Blender 5.2.2 LTS, Cycles (OPTIX), scripts/render_all.py",
+  "hero": {
+    "alt": "Arcwave Quiet 700 headphones in graphite standing on a dark walnut desk beside the dim silhouette of an open laptop, lit by a warm key light from the right against a dark wall; the left half of the image is empty dark space.",
+    "height": 1350,
+    "src": "/img/hero-wide.webp",
+    "width": 2400
+  },
+  "products": {
+    "e01": [
+      {
+        "alt": "Arcwave Quiet 700 over-ear noise-cancelling headphones in graphite, standing upright, three-quarter view showing the padded headband and oval ear cups with protein-leather cushions, on a light grey studio background.",
+        "file": "assets/products/e01-arcwave-quiet-700/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Quiet 700 headphones in graphite seen from the front-left, showing the inner leather ear cushion, fabric driver cover and metal slider arms.",
+        "file": "assets/products/e01-arcwave-quiet-700/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Quiet 700 over-ear noise-cancelling headphones in graphite, standing upright, three-quarter view showing the padded headband and oval ear cups with protein-leather cushions, on a light grey studio background.",
+        "file": "assets/products/e01-arcwave-quiet-700/variant-graphite.webp",
+        "kind": "variant",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Quiet 700 over-ear noise-cancelling headphones in sand, standing upright, three-quarter view showing the padded headband and oval ear cups with protein-leather cushions, on a light grey studio background.",
+        "file": "assets/products/e01-arcwave-quiet-700/variant-sand.webp",
+        "kind": "variant",
+        "variant": "sand"
+      }
+    ],
+    "e02": [
+      {
+        "alt": "Arcwave Buds Pro true wireless earbuds in graphite lying in front of their closed pebble-shaped charging case with a small status light, three-quarter view on a light grey background.",
+        "file": "assets/products/e02-arcwave-buds-pro/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Higher top-down view of the graphite Arcwave Buds Pro charging case and two earbuds showing the silicone ear tips and touch panels.",
+        "file": "assets/products/e02-arcwave-buds-pro/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Buds Pro true wireless earbuds in graphite lying in front of their closed pebble-shaped charging case with a small status light, three-quarter view on a light grey background.",
+        "file": "assets/products/e02-arcwave-buds-pro/variant-graphite.webp",
+        "kind": "variant",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Buds Pro true wireless earbuds in silver lying in front of their closed pebble-shaped charging case with a small status light, three-quarter view on a light grey background.",
+        "file": "assets/products/e02-arcwave-buds-pro/variant-silver.webp",
+        "kind": "variant",
+        "variant": "silver"
+      }
+    ],
+    "e03": [
+      {
+        "alt": "Arcwave Studio open-back wired headphones with perforated metal grilles, velour ear pads, twin steel headband rails and a cable ending in a 3.5 mm plug, three-quarter view on a light grey background.",
+        "file": "assets/products/e03-arcwave-studio-wired/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Studio wired headphones seen from the front-left, showing the velour pad, fork yoke and the coiled-out cable with its 3.5 mm plug.",
+        "file": "assets/products/e03-arcwave-studio-wired/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      }
+    ],
+    "e04": [
+      {
+        "alt": "Pair of Arcwave powered bookshelf speakers in graphite with a woofer and silk-dome tweeter each, slightly angled inwards, three-quarter view on a light grey background.",
+        "file": "assets/products/e04-arcwave-desk-speakers/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Front view of the graphite Arcwave desk speaker pair showing the metal driver trims, status light and volume knob on the right speaker.",
+        "file": "assets/products/e04-arcwave-desk-speakers/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Pair of Arcwave powered bookshelf speakers in graphite with a woofer and silk-dome tweeter each, slightly angled inwards, three-quarter view on a light grey background.",
+        "file": "assets/products/e04-arcwave-desk-speakers/variant-graphite.webp",
+        "kind": "variant",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Pair of Arcwave powered bookshelf speakers in sand with a woofer and silk-dome tweeter each, slightly angled inwards, three-quarter view on a light grey background.",
+        "file": "assets/products/e04-arcwave-desk-speakers/variant-sand.webp",
+        "kind": "variant",
+        "variant": "sand"
+      }
+    ],
+    "e05": [
+      {
+        "alt": "Arcwave Go waterproof portable speaker in graphite: a fabric-wrapped cylinder with rubber end caps and a carry strap lying on the floor, three-quarter view on a light grey background.",
+        "file": "assets/products/e05-arcwave-go-portable-speaker/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Go portable speaker in graphite from a higher angle, showing the rubber button strip with volume and power controls on top.",
+        "file": "assets/products/e05-arcwave-go-portable-speaker/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Go waterproof portable speaker in graphite: a fabric-wrapped cylinder with rubber end caps and a carry strap lying on the floor, three-quarter view on a light grey background.",
+        "file": "assets/products/e05-arcwave-go-portable-speaker/variant-graphite.webp",
+        "kind": "variant",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Arcwave Go waterproof portable speaker in sand: a fabric-wrapped cylinder with rubber end caps and a carry strap lying on the floor, three-quarter view on a light grey background.",
+        "file": "assets/products/e05-arcwave-go-portable-speaker/variant-sand.webp",
+        "kind": "variant",
+        "variant": "sand"
+      }
+    ],
+    "e06": [
+      {
+        "alt": "Compact Ohmline 65 W GaN USB-C wall charger in graphite with two USB-C ports labelled C1 and C2 on the front and the Ohmline wordmark and 65W marking on top, three-quarter view on a light grey background.",
+        "file": "assets/products/e06-ohmline-65w-gan-charger/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Close front view of the graphite Ohmline 65 W charger showing the two USB-C ports and the printed wordmark on top.",
+        "file": "assets/products/e06-ohmline-65w-gan-charger/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Compact Ohmline 65 W GaN USB-C wall charger in graphite with two USB-C ports labelled C1 and C2 on the front and the Ohmline wordmark and 65W marking on top, three-quarter view on a light grey background.",
+        "file": "assets/products/e06-ohmline-65w-gan-charger/variant-graphite.webp",
+        "kind": "variant",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Compact Ohmline 65 W GaN USB-C wall charger in silver with two USB-C ports labelled C1 and C2 on the front and the Ohmline wordmark and 65W marking on top, three-quarter view on a light grey background.",
+        "file": "assets/products/e06-ohmline-65w-gan-charger/variant-silver.webp",
+        "kind": "variant",
+        "variant": "silver"
+      }
+    ],
+    "e07": [
+      {
+        "alt": "Ohmline 100 W wall charger in graphite with two USB-C ports and one USB-A port stacked on the front, three-quarter view on a light grey background.",
+        "file": "assets/products/e07-ohmline-100w-charger/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Front view of the Ohmline 100 W charger showing the C1, C2 and A port labels and the 100W marking.",
+        "file": "assets/products/e07-ohmline-100w-charger/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      }
+    ],
+    "e08": [
+      {
+        "alt": "Ohmline braided USB-C to USB-C 240 W cable in graphite, loosely coiled on the floor with both aluminium connectors pointing forward, on a light grey background.",
+        "file": "assets/products/e08-ohmline-usb-c-cable-240w/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Higher view of the coiled Ohmline braided USB-C cable showing the woven sleeve and the two USB-C plugs.",
+        "file": "assets/products/e08-ohmline-usb-c-cable-240w/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      }
+    ],
+    "e09": [
+      {
+        "alt": "Ohmline 8-in-1 USB-C hub: a slim space-grey aluminium slab with HDMI, two USB-A and two USB-C ports on the front and an attached braided cable with a USB-C plug, three-quarter view on a light grey background.",
+        "file": "assets/products/e09-ohmline-8-in-1-usb-c-hub/main.webp",
+        "kind": "main",
+        "variant": "spacegrey"
+      },
+      {
+        "alt": "Rear three-quarter view of the Ohmline USB-C hub showing the SD and microSD card slots and a further USB-A port.",
+        "file": "assets/products/e09-ohmline-8-in-1-usb-c-hub/alt.webp",
+        "kind": "alt",
+        "variant": "spacegrey"
+      }
+    ],
+    "e10": [
+      {
+        "alt": "Ohmline Thunderbolt 4 dock in graphite aluminium with a power button with light ring, headphone jack, SD slot, USB-A and USB-C ports on the front and ventilation grooves on top, three-quarter view on a light grey background.",
+        "file": "assets/products/e10-ohmline-thunderbolt-4-dock/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Front-left view of the Ohmline Thunderbolt 4 dock showing the illuminated power button and the row of front ports.",
+        "file": "assets/products/e10-ohmline-thunderbolt-4-dock/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      }
+    ],
+    "e11": [
+      {
+        "alt": "Lumora 27-inch 4K USB-C monitor with thin black bezels showing an abstract blue-to-orange wallpaper, on a silver aluminium stand, three-quarter view on a light grey background.",
+        "file": "assets/products/e11-lumora-27-4k-usb-c-monitor/main.webp",
+        "kind": "main",
+        "variant": "silver"
+      },
+      {
+        "alt": "Rear three-quarter view of the Lumora 27-inch monitor showing the silver aluminium back housing, hinge and stand neck.",
+        "file": "assets/products/e11-lumora-27-4k-usb-c-monitor/alt.webp",
+        "kind": "alt",
+        "variant": "silver"
+      }
+    ],
+    "e12": [
+      {
+        "alt": "Kestrel 4K webcam in graphite with a glossy black front, glass lens and privacy shutter slider on top, standing on its folding clip mount, three-quarter view on a light grey background.",
+        "file": "assets/products/e12-kestrel-4k-webcam/main.webp",
+        "kind": "main",
+        "variant": "graphite"
+      },
+      {
+        "alt": "Front view of the Kestrel 4K webcam showing the lens, the two microphone openings and the status light.",
+        "file": "assets/products/e12-kestrel-4k-webcam/alt.webp",
+        "kind": "alt",
+        "variant": "graphite"
+      }
+    ]
+  },
+  "source": "voltaic-assets (CC0-1.0, Blender renders)"
+}

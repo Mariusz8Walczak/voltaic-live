@@ -1,0 +1,71 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Tłoczone na zimno · butelkowane tego samego dnia",
+    "title": "Sok, który pachnie sadem.",
+    "text": "Jedna odmiana jabłek, jedna butelka, zero dodatków. Tłoczymy w małych partiach i dowozimy kurierem chłodniczym.",
+    "cta": { "label": "Wybierz soki", "href": "/kategoria/soki-jednoowocowe" },
+    "secondaryCta": { "label": "Abonament", "href": "/kategoria/abonament" },
+    "image": { "placeholder": { "label": "Butelki soku na tle owoców", "hue": 28, "shape": "bottles", "width": 1200, "height": 900, "vivid": true } }
+  },
+  {
+    "type": "usp",
+    "items": [
+      { "icon": "leaf", "title": "100% owoców", "text": "Bez dodatku cukru, wody i konserwantów." },
+      { "icon": "truck", "title": "Kurier chłodniczy", "text": "Wtorki i czwartki, w kartonie z wkładem chłodzącym." },
+      { "icon": "return", "title": "Butelki zwrotne", "text": "Kaucja 1 zł — zwrot przy kolejnej dostawie." },
+      { "icon": "shield", "title": "21 dni świeżości", "text": "Dzięki HPP zamiast pasteryzacji." }
+    ]
+  },
+  {
+    "type": "category-tiles",
+    "eyebrow": "Na co masz ochotę?",
+    "title": "Wybierz smak",
+    "layout": "grid",
+    "categories": ["soki-jednoowocowe", "mieszanki", "shoty", "zestawy", "abonament"]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Najczęściej zamawiane",
+    "title": "Bestsellery tłoczni",
+    "source": { "ids": ["j01", "j05", "j09", "j11", "j03", "j02"] },
+    "cardVariant": "classic",
+    "viewAll": { "label": "Wszystkie soki", "href": "/szukaj" }
+  },
+  {
+    "type": "promo-banner",
+    "tone": "dark",
+    "title": "Abonament Sad: 6 butelek co tydzień",
+    "text": "Dobieramy smaki do sezonu. Pauza lub rezygnacja w każdej chwili, bez zobowiązań.",
+    "cta": { "label": "Zamów abonament", "href": "/kategoria/abonament" }
+  },
+  {
+    "type": "story",
+    "eyebrow": "Tłocznia",
+    "title": "Od drzewa do butelki w 48 godzin",
+    "text": "Owoce zbieramy w sadach w promieniu 40 km. Myjemy, rozdrabniamy i tłoczymy prasą hydrauliczną — powoli, żeby sok się nie nagrzewał.",
+    "image": { "placeholder": { "label": "Sad jabłoniowy", "hue": 95, "shape": "fruit", "width": 1000, "height": 750, "vivid": true } },
+    "cta": { "label": "Poznaj tłocznię", "href": "/strona/o-nas" },
+    "reverse": true
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Teraz w sezonie",
+    "title": "Nowości i sezonowe",
+    "source": { "sort": "newest" },
+    "limit": 6,
+    "cardVariant": "editorial"
+  },
+  {
+    "type": "testimonials",
+    "title": "Piją u nas co tydzień",
+    "items": [
+      { "quote": "Reneta smakuje dokładnie jak jabłka z sadu dziadka. Abonament zamówiony.", "author": "Klientka D.", "place": "Lublin" },
+      { "quote": "Kurier przyjechał punktualnie, butelki były zimne mimo upału.", "author": "Klient E.", "place": "Wrocław" },
+      { "quote": "Zestaw degustacyjny na prezent — trafiony, zostały tylko puste butelki.", "author": "Klientka F.", "place": "Warszawa" }
+    ]
+  },
+  { "type": "blog-posts", "title": "Z tłoczni", "limit": 3 },
+  { "type": "newsletter" }
+]

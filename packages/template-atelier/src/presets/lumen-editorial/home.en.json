@@ -1,0 +1,141 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Maison Aurel atelier",
+    "title": "Fine jewelry, made to be kept.",
+    "text": "Solid 14K and 18K gold, every stone disclosed: natural or lab-grown, and any treatment. Free engraving and insured shipping.",
+    "cta": {
+      "label": "Shop rings",
+      "href": "/collections/rings"
+    },
+    "secondaryCta": {
+      "label": "Necklaces",
+      "href": "/collections/necklaces"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Solène solitaire ring",
+        "hue": 45,
+        "shape": "ring",
+        "width": 1200,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "type": "category-tiles",
+    "title": "Collections",
+    "layout": "grid",
+    "categories": [
+      "rings",
+      "necklaces",
+      "earrings",
+      "watches"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Most loved",
+    "title": "Best sellers",
+    "source": {
+      "ids": [
+        "l01",
+        "l04",
+        "l02",
+        "l08",
+        "l05"
+      ]
+    },
+    "cardVariant": "classic"
+  },
+  {
+    "type": "story",
+    "eyebrow": "Craft",
+    "title": "From wax to finished ring",
+    "text": "Each design is carved in wax, cast and polished by hand. That is why rings take 7 to 10 business days.",
+    "image": {
+      "placeholder": {
+        "label": "Goldsmith's bench",
+        "hue": 40,
+        "shape": "necklace",
+        "width": 1000,
+        "height": 750
+      }
+    },
+    "cta": {
+      "label": "Our atelier",
+      "href": "/pages/about"
+    },
+    "reverse": true
+  },
+  {
+    "type": "promo-banner",
+    "tone": "surface",
+    "title": "Not sure of her ring size?",
+    "text": "Order your best guess. The first resize is free within 60 days.",
+    "cta": {
+      "label": "Engagement rings",
+      "href": "/collections/rings"
+    }
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "New in the atelier",
+    "title": "New arrivals",
+    "source": {
+      "sort": "newest"
+    },
+    "limit": 6,
+    "cardVariant": "editorial"
+  },
+  {
+    "type": "testimonials",
+    "title": "Kind words",
+    "items": [
+      {
+        "quote": "Arrived in a beautiful box, and the size was perfect.",
+        "author": "Customer G.",
+        "place": "Boston, MA"
+      },
+      {
+        "quote": "The engraving on our bands is precise, and it came faster than promised.",
+        "author": "Customer H.",
+        "place": "Austin, TX"
+      },
+      {
+        "quote": "A year in, the watch keeps perfect time.",
+        "author": "Customer I.",
+        "place": "Seattle, WA"
+      }
+    ]
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "shield",
+        "title": "Stamped and certified",
+        "text": "14K and 18K gold, with a certificate for every diamond."
+      },
+      {
+        "icon": "truck",
+        "title": "Free insured shipping",
+        "text": "Signature required, in a gift box."
+      },
+      {
+        "icon": "return",
+        "title": "30-day returns",
+        "text": "Except engraved pieces."
+      },
+      {
+        "icon": "leaf",
+        "title": "Every stone disclosed",
+        "text": "Natural or lab-grown, and any treatment."
+      }
+    ]
+  },
+  {
+    "type": "newsletter"
+  }
+]

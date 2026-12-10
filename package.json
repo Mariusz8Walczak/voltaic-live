@@ -1,0 +1,25 @@
+{
+  "name": "voltaic-live",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": { "node": ">=22" },
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter storefront dev",
+    "build": "pnpm --filter storefront build",
+    "start": "pnpm --filter storefront start",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm --filter @voltaic/commerce-client-saleor test",
+    "test:e2e": "playwright test",
+    "images": "node seed/render-images.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  }
+}

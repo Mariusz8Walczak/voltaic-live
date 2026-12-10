@@ -1,0 +1,5 @@
+# Copied from an ecommgenerator-generated shop; owned by this repo now (see docs/port-back.md).
+packages:
+  - "packages/*"
+  - "packages/commerce-clients/*"
+  - "storefront"

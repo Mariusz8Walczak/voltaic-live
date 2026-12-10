@@ -1,0 +1,57 @@
+# Voltaic Supply - public entry point. Caddy obtains and renews Let's Encrypt certificates automatically
+# for every site below once DNS points at this server. Locally CADDY_TLS="tls internal" uses Caddy's own CA.
+{
+	email {$ACME_EMAIL}
+}
+
+(common) {
+	{$CADDY_TLS}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	log {
+		output stdout
+		format json
+	}
+}
+
+shop.{$DOMAIN} {
+	import common
+	# Stripe.js needs js.stripe.com (script + frames), api.stripe.com (XHR) and hooks.stripe.com (3-D Secure frames).
+	# 'unsafe-inline' for scripts covers React Router's inline hydration data; a per-request nonce is listed as NEXT.
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; frame-src https://js.stripe.com https://hooks.stripe.com; connect-src 'self' https://api.stripe.com https://m.stripe.network; img-src 'self' data: https://api.{$DOMAIN} https://*.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+	reverse_proxy storefront:3000
+}
+
+api.{$DOMAIN} {
+	import common
+	header Content-Security-Policy "frame-ancestors 'none'"
+	# Saleor serves uploaded media only with DEBUG=True; in production Caddy serves the shared volume.
+	handle_path /media/* {
+		root * /srv/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+	handle {
+		reverse_proxy api:8000
+	}
+}
+
+dashboard.{$DOMAIN} {
+	import common
+	header Content-Security-Policy "frame-ancestors 'self'"
+	redir / /dashboard/ 302
+	reverse_proxy dashboard:80
+}
+
+pay.{$DOMAIN} {
+	import common
+	# The app's configuration page is embedded in the Saleor dashboard.
+	header Content-Security-Policy "frame-ancestors https://dashboard.{$DOMAIN}"
+	# saleor-stripe-payments: app UI, Saleor app webhooks and the Stripe webhook endpoint (/api/webhooks/stripe).
+	reverse_proxy payments:8200
+}

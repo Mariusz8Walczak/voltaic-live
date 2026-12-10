@@ -1,0 +1,104 @@
+[
+  {
+    "type": "hero",
+    "layout": "split",
+    "eyebrow": "Zielarnia",
+    "title": "Zioła, które smakują jak łąka w czerwcu.",
+    "text": "Susz z małych upraw, mieszany ręcznie. Opisujemy smak i sposób parzenia — nic więcej nie obiecujemy.",
+    "cta": {
+      "label": "Herbaty ziołowe",
+      "href": "/kategoria/herbaty-ziolowe"
+    },
+    "secondaryCta": {
+      "label": "Zioła pojedyncze",
+      "href": "/kategoria/ziola-pojedyncze"
+    },
+    "image": {
+      "placeholder": {
+        "label": "Suszone zioła",
+        "hue": 110,
+        "shape": "vase",
+        "width": 1200,
+        "height": 900
+      }
+    }
+  },
+  {
+    "type": "category-tiles",
+    "title": "Działy",
+    "layout": "grid",
+    "categories": [
+      "herbaty-ziolowe",
+      "ziola-pojedyncze",
+      "akcesoria"
+    ]
+  },
+  {
+    "type": "product-carousel",
+    "eyebrow": "Wracają do nas najczęściej",
+    "title": "Ulubione",
+    "source": {
+      "ids": [
+        "h03",
+        "h01",
+        "h04",
+        "h02",
+        "h06"
+      ]
+    },
+    "cardVariant": "classic"
+  },
+  {
+    "type": "story",
+    "eyebrow": "Pochodzenie",
+    "title": "Znamy każde pole",
+    "text": "Miętę i melisę kupujemy od plantatorów z Lubelszczyzny, pokrzywę zbieramy w maju. Numer partii jest na każdej torebce.",
+    "image": {
+      "placeholder": {
+        "label": "Pole mięty",
+        "hue": 140,
+        "shape": "scene",
+        "width": 1000,
+        "height": 750
+      }
+    },
+    "cta": {
+      "label": "O zielarni",
+      "href": "/strona/o-nas"
+    },
+    "reverse": true
+  },
+  {
+    "type": "usp",
+    "items": [
+      {
+        "icon": "leaf",
+        "title": "Polskie uprawy",
+        "text": "Partia i pochodzenie na etykiecie."
+      },
+      {
+        "icon": "truck",
+        "title": "Darmowa dostawa",
+        "text": "Od 120 zł."
+      },
+      {
+        "icon": "return",
+        "title": "14 dni na zwrot",
+        "text": "Nieotwarte opakowania."
+      },
+      {
+        "icon": "shield",
+        "title": "Badania partii",
+        "text": "Czystość mikrobiologiczna."
+      }
+    ]
+  },
+  {
+    "type": "blog-posts",
+    "title": "Poradnik parzenia",
+    "limit": 3
+  },
+  {
+    "type": "newsletter"
+  }
+]
