@@ -27,8 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: dev stack config is valid
-        run: docker compose -f docker-compose.yml config -q
+      - name: dev stack config is valid (throwaway secrets)
+        run: |
+          sh scripts/init-env.sh
+          docker compose -f docker-compose.yml config -q
       - name: prod stack config is valid (throwaway secrets)
         run: |
           sh scripts/init-env.sh --prod ci.example.com
