@@ -92,7 +92,7 @@ backup/restore, plus a local rehearsal of the production stack).
 | Types | `pnpm typecheck` | clean |
 | Build | `pnpm build` | passes |
 | Unit tests (Saleor mapping, checkout finalization incl. decline / 3DS / paid-but-not-completed) | `pnpm test` | 16 passed |
-| E2E, dev stack | `pnpm test:e2e` (+ `E2E_SIMULATOR=1` with the simulator) | smoke, checkout, payment-return states, keyboard focus, simulated decline + paid order checked in Saleor; zero console errors |
+| E2E, dev stack | `pnpm test:e2e` (+ `set -a; . ./.env; set +a; E2E_SIMULATOR=1` with the simulator) | smoke, checkout, payment-return states, keyboard focus, simulated decline + paid order checked in Saleor; zero console errors |
 | E2E, production stack (Caddy, TLS, `DEBUG=False`) | `E2E_BASE_URL=https://shop.vlive.localhost pnpm test:e2e` | 6 passed, Stripe-card and simulator tests skipped (no keys / dev-only) |
 
 The Stripe test-card tests (`e2e/payments.spec.ts`, `E2E_EXPECT_PAYMENTS=1`) are written but have **not run yet**,

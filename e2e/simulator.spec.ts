@@ -32,7 +32,10 @@ async function saleorOrder(number: string) {
   const api = process.env.SALEOR_API_URL ?? "http://127.0.0.1:8000/graphql/";
   const gql = async (query: string, variables: Record<string, unknown>, token?: string) =>
     (await (await fetch(api, { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ query, variables }) })).json()) as any;
-  const tok = await gql("mutation($e:String!,$p:String!){ tokenCreate(email:$e,password:$p){ token } }", { e: process.env.SALEOR_ADMIN_EMAIL, p: process.env.SALEOR_ADMIN_PASSWORD });
+  const { SALEOR_ADMIN_EMAIL: e, SALEOR_ADMIN_PASSWORD: p } = process.env;
+  if (!e || !p) throw new Error("SALEOR_ADMIN_EMAIL / SALEOR_ADMIN_PASSWORD are not set: run `set -a; . ./.env; set +a` first");
+  const tok = await gql("mutation($e:String!,$p:String!){ tokenCreate(email:$e,password:$p){ token } }", { e, p });
+  if (!tok.data?.tokenCreate?.token) throw new Error(`Saleor staff login failed: ${JSON.stringify(tok.errors ?? tok.data)}`);
   const r = await gql("query($n:[String!]){ orders(first:1, filter:{numbers:$n}){ edges{ node{ number chargeStatus status userEmail metadata{ key value } } } } }", { n: [number] }, tok.data.tokenCreate.token);
   return r.data.orders.edges[0]?.node;
 }

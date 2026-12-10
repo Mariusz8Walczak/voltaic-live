@@ -25,6 +25,12 @@ services:
       FAKE_STRIPE_WEBHOOK_URL: http://payments.vlive.internal:8200/api/webhooks/stripe
       FAKE_STRIPE_WEBHOOK_SECRET: whsec_local_voltaic_simulator
     ports: ["127.0.0.1:12400:12300"]
+    # The image's own healthcheck probes the payments app on :8200; the simulator listens on :12300.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:12300/openapi.json', timeout=2).status == 200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
     networks:
       default:
         aliases: [fake-stripe.vlive.internal]
