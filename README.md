@@ -1,5 +1,7 @@
 # Voltaic Supply
 
+[![ci](https://github.com/Mariusz8Walczak/voltaic-live/actions/workflows/ci.yml/badge.svg)](https://github.com/Mariusz8Walczak/voltaic-live/actions/workflows/ci.yml)
+
 A demo electronics store for the US market (USD, en-US). The backend is headless [Saleor](https://saleor.io), the
 storefront is server-rendered React, and card payments go through a Stripe payment app that handles disputes and early
 fraud warnings. It runs on one Linux server with Docker Compose.

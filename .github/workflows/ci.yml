@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dev stack config is valid
+        run: docker compose -f docker-compose.yml config -q
+      - name: prod stack config is valid (throwaway secrets)
+        run: |
+          sh scripts/init-env.sh --prod ci.example.com
+          docker compose -f docker-compose.prod.yml --env-file .env.prod config -q
+          rm .env.prod
+      - name: storefront image builds
+        run: docker build -f storefront/Dockerfile --build-arg VITE_SHOP_ORIGIN=https://shop.example.com -t voltaic-storefront:ci .
+      - name: seed image builds
+        run: docker build -t voltaic-seed:ci seed
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (full history)
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 git /repo --redact --verbose --exit-code 1
